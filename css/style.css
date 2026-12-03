@@ -1,0 +1,1650 @@
+/* ==========================================================================
+   Civil-Tech Consultants & Engineers Pvt. Ltd.
+   HDFC Bank-Inspired Corporate Design System & Layout
+   ========================================================================== */
+
+:root {
+    /* HDFC-Inspired Visual Colour Palette */
+    --hdfc-blue: #004C8F;
+    --hdfc-blue-dark: #00386B;
+    --hdfc-blue-deep: #002952;
+    --hdfc-red: #E7131A;
+    --hdfc-red-hover: #C80F15;
+    --hdfc-ice: #E2EFFA;
+    --hdfc-ice-soft: #F2F7FC;
+    --hdfc-card-tint: #EAF3FC;
+    --hdfc-border: #D4E2F0;
+    --hdfc-border-strong: #B4CAE0;
+    --hdfc-footer-bg: #1F2A37;
+    --hdfc-footer-strip: #263342;
+    --hdfc-footer-bottom: #161F2A;
+
+    /* Neutral Surfaces & Text */
+    --surface-white: #FFFFFF;
+    --surface-soft: #F2F7FC;
+    --text-body: #292929;
+    --text-muted: #4B5563;
+    --text-light: #E5E7EB;
+
+    /* Typography (Open Sans per reference) */
+    --font-heading: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Layout & Elevation */
+    --container-max: 1220px;
+    --header-height: 108px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-card: 0 6px 22px rgba(0, 76, 143, 0.07);
+    --shadow-card-hover: 0 12px 30px rgba(0, 76, 143, 0.13);
+    --shadow-header: 0 4px 20px rgba(0, 41, 82, 0.1);
+    --transition-base: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text-body);
+    background-color: var(--surface-white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    font-family: var(--font-heading);
+    color: var(--hdfc-blue-deep);
+    line-height: 1.24;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* Accessible Skip Link & Focus */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 12px;
+    z-index: 2000;
+    padding: 10px 16px;
+    background: var(--hdfc-blue);
+    color: var(--surface-white);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 16px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--hdfc-red);
+    outline-offset: 3px;
+}
+
+/* Shared Layout Helpers */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding-inline: 24px;
+}
+
+.section {
+    padding-block: 76px;
+}
+
+.section-white {
+    background-color: var(--surface-white);
+}
+
+.section-soft {
+    background-color: var(--hdfc-ice-soft);
+    border-top: 1px solid var(--hdfc-border);
+    border-bottom: 1px solid var(--hdfc-border);
+}
+
+.section-header {
+    max-width: 740px;
+    margin-bottom: 44px;
+}
+
+.section-header.centered {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    background-color: var(--hdfc-ice);
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hdfc-blue);
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--hdfc-blue-deep);
+}
+
+.section-intro {
+    margin-top: 12px;
+    font-size: 1.02rem;
+    color: var(--text-muted);
+}
+
+.lead-text {
+    margin-top: 14px;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--hdfc-blue);
+    line-height: 1.62;
+}
+
+.body-text {
+    margin-top: 12px;
+    color: var(--text-body);
+    line-height: 1.7;
+}
+
+/* Buttons (HDFC 8px rounded buttons) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color var(--transition-base),
+                border-color var(--transition-base),
+                color var(--transition-base),
+                transform var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+.btn-lg {
+    padding: 13px 26px;
+    font-size: 0.94rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--hdfc-red);
+    border-color: var(--hdfc-red);
+    color: var(--surface-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--hdfc-red-hover);
+    border-color: var(--hdfc-red-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(231, 19, 26, 0.25);
+}
+
+.btn-navy {
+    background-color: var(--hdfc-blue);
+    border-color: var(--hdfc-blue);
+    color: var(--surface-white);
+}
+
+.btn-navy:hover {
+    background-color: var(--hdfc-blue-dark);
+    border-color: var(--hdfc-blue-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline-light {
+    background-color: var(--surface-white);
+    border-color: var(--surface-white);
+    color: var(--hdfc-blue);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--hdfc-ice);
+    border-color: var(--hdfc-ice);
+    color: var(--hdfc-blue-dark);
+    transform: translateY(-1px);
+}
+
+.btn-outline-navy {
+    background-color: transparent;
+    border-color: var(--hdfc-blue);
+    color: var(--hdfc-blue);
+}
+
+.btn-outline-navy:hover {
+    background-color: var(--hdfc-blue);
+    color: var(--surface-white);
+}
+
+/* ==========================================================================
+   SECTION 1: TWO-TIER HEADER AND NAVIGATION (HDFC Reference)
+   ========================================================================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--surface-white);
+    border-bottom: 1px solid var(--hdfc-border);
+    transition: box-shadow var(--transition-base);
+}
+
+.site-header.is-scrolled {
+    box-shadow: var(--shadow-header);
+}
+
+.header-utility-bar {
+    background-color: var(--hdfc-blue);
+    color: var(--surface-white);
+    font-size: 0.78rem;
+    font-weight: 600;
+    height: 34px;
+    display: flex;
+    align-items: center;
+}
+
+.header-utility-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.utility-badges,
+.utility-contacts {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.utility-sep {
+    opacity: 0.55;
+}
+
+.utility-contacts a {
+    color: var(--surface-white);
+    text-decoration: none;
+}
+
+.utility-contacts a:hover {
+    text-decoration: underline;
+}
+
+.header-main-bar {
+    background-color: var(--surface-white);
+    height: 74px;
+    display: flex;
+    align-items: center;
+}
+
+.header-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand-logo {
+    height: 58px;
+    width: auto;
+    object-fit: contain;
+}
+
+.primary-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.nav-link {
+    position: relative;
+    padding-block: 10px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-body);
+    text-decoration: none;
+    transition: color var(--transition-base);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--hdfc-blue);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-base);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+    color: var(--hdfc-blue);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+.nav-mobile-cta {
+    display: none;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--hdfc-ice-soft);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.nav-toggle-bar {
+    width: 20px;
+    height: 2px;
+    background-color: var(--hdfc-blue);
+    transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   SECTION 2: HERO BANNER (HDFC Blue Overlay + Floating White Card)
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding-block: 72px 84px;
+    background-color: transparent;
+    color: var(--surface-white);
+    overflow: hidden;
+}
+
+.hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        102deg,
+        rgba(0, 0, 0, 0.62) 0%,
+        rgba(0, 0, 0, 0.42) 52%,
+        rgba(0, 0, 0, 0.18) 100%
+    );
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+    gap: 44px;
+    align-items: center;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 5px 14px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--surface-white);
+}
+
+.hero-eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--hdfc-red);
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-top: 0.35em;
+}
+
+.hero-title {
+    font-size: clamp(2.15rem, 3.9vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--surface-white);
+    max-width: 17ch;
+}
+
+.hero-subtitle {
+    margin-top: 18px;
+    max-width: 560px;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Floating White Quick-Credential Card (HDFC Signature Widget Pattern) */
+.hero-credentials {
+    background-color: var(--surface-white);
+    color: var(--text-body);
+    border: 1px solid var(--hdfc-border);
+    border-top: 4px solid var(--hdfc-red);
+    border-radius: var(--radius-md);
+    padding: 26px 24px;
+    box-shadow: 0 18px 40px rgba(0, 36, 77, 0.24);
+}
+
+.credentials-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--hdfc-border);
+}
+
+.credentials-rule {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background-color: var(--hdfc-blue);
+    flex-shrink: 0;
+}
+
+.credentials-kicker {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hdfc-blue);
+}
+
+.credentials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.credential-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--hdfc-border);
+}
+
+.credential-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.credential-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 92px;
+    padding: 5px 8px;
+    background-color: var(--hdfc-ice);
+    border: 1px solid var(--hdfc-border-strong);
+    border-radius: 6px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--hdfc-blue);
+    flex-shrink: 0;
+}
+
+.credential-item strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+}
+
+.credential-item span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.83rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+.scroll-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    z-index: 2;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--hdfc-border);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0, 36, 77, 0.16);
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hdfc-blue);
+    text-decoration: none;
+    transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+.scroll-indicator:hover {
+    background-color: var(--hdfc-ice);
+    transform: translate(-50%, 2px);
+}
+
+/* ==========================================================================
+   SECTION 3: COMPANY INTRODUCTION
+   ========================================================================== */
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 48px;
+    align-items: center;
+}
+
+.about-image-frame {
+    position: relative;
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--surface-white);
+    box-shadow: var(--shadow-card);
+}
+
+.about-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center;
+}
+
+.about-caption-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 14px 20px;
+    background-color: var(--hdfc-ice-soft);
+    color: var(--hdfc-blue-deep);
+    border-top: 3px solid var(--hdfc-red);
+    font-size: 0.85rem;
+}
+
+.caption-year {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--hdfc-blue);
+}
+
+.caption-location {
+    font-weight: 600;
+    color: var(--text-body);
+}
+
+.vision-mission-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.vm-block {
+    padding: 18px;
+    background-color: var(--hdfc-ice-soft);
+    border: 1px solid var(--hdfc-border);
+    border-left: 4px solid var(--hdfc-blue);
+    border-radius: var(--radius-sm);
+}
+
+.vm-block h3 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--hdfc-blue);
+    margin-bottom: 6px;
+}
+
+.vm-block p {
+    font-size: 0.89rem;
+    line-height: 1.55;
+    color: var(--text-body);
+}
+
+.about-pillars {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pillar-tag {
+    padding: 6px 14px;
+    background-color: var(--hdfc-ice);
+    border: 1px solid var(--hdfc-border);
+    border-radius: 999px;
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: var(--hdfc-blue);
+}
+
+.section-action {
+    margin-top: 26px;
+}
+
+/* ==========================================================================
+   SECTION 4: OUR ENGINEERING SERVICES (HDFC Card Grid)
+   ========================================================================== */
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+}
+
+.service-card {
+    flex: 0 1 calc((100% - 44px) / 3);
+    min-width: 280px;
+    min-height: 318px;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-top: 3px solid var(--hdfc-blue);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base),
+                box-shadow var(--transition-base),
+                border-top-color var(--transition-base);
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-top-color: var(--hdfc-red);
+}
+
+.service-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.service-icon {
+    width: 50px;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--hdfc-ice);
+    border: 1px solid var(--hdfc-border);
+    border-radius: 10px;
+    color: var(--hdfc-blue);
+    transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.service-card:hover .service-icon {
+    background-color: var(--hdfc-blue);
+    color: var(--surface-white);
+}
+
+.service-index {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--hdfc-blue);
+    background-color: var(--hdfc-ice-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+}
+
+.service-title {
+    font-size: 1.07rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+    margin-bottom: 10px;
+}
+
+.service-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    flex-grow: 1;
+}
+
+.service-meta {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hdfc-border);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--hdfc-blue);
+}
+
+/* ==========================================================================
+   SECTION 5: WHY CHOOSE CIVIL TECH
+   ========================================================================== */
+.why-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 44px;
+    align-items: start;
+}
+
+.values-panel {
+    margin-top: 22px;
+    padding: 22px;
+    background-color: var(--hdfc-ice-soft);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-md);
+}
+
+.values-heading {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--hdfc-blue);
+    margin-bottom: 12px;
+}
+
+.values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.values-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.92rem;
+    color: var(--text-body);
+}
+
+.values-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background-color: var(--hdfc-red);
+}
+
+.quality-quote {
+    margin-top: 20px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--hdfc-blue);
+    background-color: var(--surface-white);
+    border-top: 1px solid var(--hdfc-border);
+    border-right: 1px solid var(--hdfc-border);
+    border-bottom: 1px solid var(--hdfc-border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.quality-quote p {
+    font-size: 0.92rem;
+    font-style: italic;
+    color: var(--text-body);
+}
+
+.quality-quote span {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--hdfc-blue);
+}
+
+.strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.strength-card {
+    padding: 24px 22px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.strength-card:hover {
+    border-color: var(--hdfc-blue);
+    transform: translateY(-2px);
+}
+
+.strength-icon {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    background-color: var(--hdfc-ice);
+    border-radius: var(--radius-sm);
+    color: var(--hdfc-blue);
+}
+
+.strength-card h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+    margin-bottom: 8px;
+}
+
+.strength-card p {
+    font-size: 0.89rem;
+    line-height: 1.58;
+    color: var(--text-muted);
+}
+
+.associations-strip {
+    margin-top: 40px;
+    padding: 22px 24px;
+    background: linear-gradient(135deg, #EEF6FD 0%, #E2EFFA 100%);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.associations-label {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hdfc-blue);
+}
+
+.associations-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.associations-tags span {
+    padding: 6px 14px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--hdfc-blue);
+}
+
+/* ==========================================================================
+   SECTION 5B: OUR WORK IN NUMBERS
+   ========================================================================== */
+.numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.number-card {
+    padding: 26px 24px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-top: 4px solid var(--hdfc-red);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.number-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.number-value {
+    font-family: var(--font-heading);
+    font-size: clamp(1.85rem, 2.5vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--hdfc-blue);
+}
+
+.number-label {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text-body);
+}
+
+/* ==========================================================================
+   SECTION 6: LABORATORY AND TESTING FACILITIES
+   ========================================================================== */
+.lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 44px;
+    align-items: center;
+}
+
+.lab-capabilities {
+    margin-top: 24px;
+}
+
+.lab-subhead {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--hdfc-blue);
+    margin-bottom: 14px;
+}
+
+.lab-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.lab-list li {
+    padding: 13px 16px;
+    background-color: var(--hdfc-ice-soft);
+    border: 1px solid var(--hdfc-border);
+    border-left: 4px solid var(--hdfc-blue);
+    border-radius: var(--radius-sm);
+    font-size: 0.91rem;
+    line-height: 1.55;
+}
+
+.lab-list strong {
+    color: var(--hdfc-blue-deep);
+    font-weight: 700;
+}
+
+.lab-list span {
+    color: var(--text-body);
+}
+
+.lab-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.lab-photo-card {
+    margin: 0;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.lab-photo-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.lab-photo-card figcaption {
+    padding: 11px 14px;
+    border-top: 3px solid var(--hdfc-blue);
+    background-color: var(--surface-white);
+    font-family: var(--font-heading);
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+}
+
+/* ==========================================================================
+   SECTION 7: INDUSTRIES AND PROJECT EXPERIENCE
+   ========================================================================== */
+.sector-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.sector-visual-card {
+    margin: 0;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.sector-visual-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.sector-visual-card:hover img {
+    transform: scale(1.03);
+}
+
+.sector-visual-card figcaption {
+    padding: 14px 16px;
+    border-top: 3px solid var(--hdfc-blue);
+}
+
+.sector-tag {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hdfc-red);
+}
+
+.sector-visual-card strong {
+    font-family: var(--font-heading);
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+}
+
+.sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.sector-card {
+    padding: 24px 22px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.sector-card:hover {
+    border-color: var(--hdfc-blue);
+    transform: translateY(-2px);
+}
+
+.sector-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.sector-marker {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background-color: var(--hdfc-red);
+    flex-shrink: 0;
+}
+
+.sector-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+}
+
+.sector-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   SECTION 8: CALL TO ACTION
+   ========================================================================== */
+.cta-section {
+    position: relative;
+    padding-block: 84px;
+    background-color: transparent;
+    color: var(--surface-white);
+    overflow: hidden;
+}
+
+.cta-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.cta-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: none;
+}
+
+.cta-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 740px;
+    text-align: center;
+}
+
+.cta-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 14px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--surface-white);
+}
+
+.cta-title {
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
+    font-weight: 700;
+    color: var(--surface-white);
+}
+
+.cta-subtitle {
+    margin-top: 14px;
+    font-size: 1.04rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.cta-actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+/* ==========================================================================
+   SECTION 9: FOOTER (HDFC Slate-Navy #1F2A37 Theme)
+   ========================================================================== */
+.site-footer {
+    background-color: var(--hdfc-footer-bg);
+    color: var(--text-light);
+    border-top: 4px solid var(--hdfc-red);
+}
+
+.footer-grid {
+    padding-block: 60px 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: start;
+}
+
+.footer-logo-box {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: var(--surface-white);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+}
+
+.footer-logo {
+    height: 44px;
+    width: auto;
+}
+
+.footer-company-name {
+    font-family: var(--font-heading);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--surface-white);
+    margin-bottom: 10px;
+}
+
+.footer-description {
+    max-width: 440px;
+    font-size: 0.89rem;
+    line-height: 1.65;
+    color: rgba(229, 231, 235, 0.85);
+}
+
+.footer-heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--surface-white);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.footer-links a {
+    font-size: 0.89rem;
+    color: rgba(229, 231, 235, 0.86);
+    text-decoration: none;
+    transition: color var(--transition-base), padding-left var(--transition-base);
+}
+
+.footer-links a:hover {
+    color: #93C5FD;
+    padding-left: 4px;
+}
+
+.footer-address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 0.89rem;
+    line-height: 1.6;
+}
+
+.contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgba(229, 231, 235, 0.9);
+}
+
+.contact-row svg {
+    margin-top: 3px;
+    flex-shrink: 0;
+    color: #93C5FD;
+}
+
+.contact-row a {
+    color: var(--surface-white);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-row a:hover {
+    color: #93C5FD;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-block: 20px;
+    background-color: var(--hdfc-footer-bottom);
+}
+
+.footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.84rem;
+    color: rgba(229, 231, 235, 0.8);
+}
+
+.footer-accreditation-note {
+    color: #CBD5E1;
+}
+
+/* ==========================================================================
+   BACK TO TOP & INQUIRY MODAL
+   ========================================================================== */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--hdfc-blue);
+    color: var(--surface-white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card-hover);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity var(--transition-base),
+                visibility var(--transition-base),
+                transform var(--transition-base),
+                background-color var(--transition-base);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--hdfc-red);
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(15, 23, 42, 0.72);
+}
+
+.modal-backdrop[hidden] {
+    display: none;
+}
+
+.modal-dialog {
+    width: 100%;
+    max-width: 600px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 30px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-top: 4px solid var(--hdfc-red);
+    border-radius: var(--radius-md);
+    box-shadow: 0 22px 48px rgba(0, 41, 82, 0.28);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.modal-description {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+.modal-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--hdfc-ice-soft);
+    border: 1px solid var(--hdfc-border);
+    border-radius: var(--radius-sm);
+    color: var(--hdfc-blue);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    background-color: var(--hdfc-red);
+    border-color: var(--hdfc-red);
+    color: var(--surface-white);
+}
+
+.inquiry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-family: var(--font-heading);
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--hdfc-blue-deep);
+}
+
+.form-field label span {
+    color: var(--hdfc-red);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+    color: var(--text-body);
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border-strong);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--hdfc-blue);
+    box-shadow: 0 0 0 3px rgba(0, 76, 143, 0.14);
+}
+
+.form-status {
+    min-height: 22px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.form-status.is-error {
+    color: var(--hdfc-red);
+}
+
+.form-status.is-success {
+    color: var(--hdfc-blue);
+}
+
+.modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS (Subtle & Accessible)
+   ========================================================================== */
+.reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.js-enabled .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.js-enabled .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+    .js-enabled .reveal:not(.is-visible) {
+        opacity: 1;
+        transform: none;
+    }
+}

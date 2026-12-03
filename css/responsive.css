@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Civil-Tech Consultants & Engineers Pvt. Ltd. — Responsive Breakpoints
+   Desktop (>=1025px) | Tablet (<=1024px) | Mobile (<=820px / <=640px)
+   ========================================================================== */
+
+/* Tablet & Small Laptop */
+@media (max-width: 1024px) {
+    :root {
+        --header-height: 104px;
+    }
+
+    .header-main-bar {
+        height: 70px;
+    }
+
+    .utility-badges {
+        font-size: 0.74rem;
+    }
+
+    .section {
+        padding-block: 64px;
+    }
+
+    .nav-list {
+        gap: 18px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .hero-section {
+        padding-block: 68px 84px;
+    }
+
+    .hero-title {
+        max-width: 100%;
+    }
+
+    .hero-credentials {
+        max-width: 680px;
+    }
+
+    .about-grid,
+    .why-layout,
+    .lab-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .service-card {
+        flex: 0 1 calc((100% - 22px) / 2);
+    }
+
+    .sector-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .numbers-grid,
+    .sectors-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+    }
+}
+
+@media (max-width: 940px) {
+    .utility-contacts {
+        display: none;
+    }
+}
+
+/* Mobile Navigation & Stacked Layouts */
+@media (max-width: 820px) {
+    :root {
+        --header-height: 72px;
+    }
+
+    .header-utility-bar {
+        display: none;
+    }
+
+    .header-main-bar {
+        height: var(--header-height);
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+    }
+
+    .header-cta {
+        display: none;
+    }
+
+    .primary-nav {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 999;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: 24px;
+        background-color: var(--surface-white);
+        border-top: 1px solid var(--hdfc-border);
+        overflow-y: auto;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform var(--transition-base), visibility var(--transition-base);
+    }
+
+    .primary-nav.is-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 14px 4px;
+        font-size: 1rem;
+        border-bottom: 1px solid var(--hdfc-border);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-mobile-cta {
+        display: block;
+        margin-top: 24px;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 640px) {
+    .container {
+        padding-inline: 18px;
+    }
+
+    .section {
+        padding-block: 52px;
+    }
+
+    .brand-logo {
+        height: 44px;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding-block: 56px 84px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .about-caption-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .vision-mission-grid,
+    .strengths-grid,
+    .numbers-grid,
+    .lab-gallery,
+    .sector-gallery,
+    .sectors-grid,
+    .footer-grid,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        flex: 0 1 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    .cta-section {
+        padding-block: 60px;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cta-actions .btn {
+        width: 100%;
+    }
+
+    .footer-grid {
+        padding-block: 44px 32px;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .modal-dialog {
+        padding: 22px 18px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-actions .btn {
+        width: 100%;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .brand-logo {
+        height: 38px;
+    }
+
+    .credential-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
