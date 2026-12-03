@@ -490,7 +490,7 @@ textarea {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 44px;
     align-items: center;
 }
@@ -672,7 +672,19 @@ textarea {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 48px;
-    align-items: center;
+    align-items: start;
+}
+
+.about-media {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.about-media .hero-credentials {
+    width: 100%;
+    max-width: none;
+    box-shadow: var(--shadow-card);
 }
 
 .about-image-frame {
