@@ -31,7 +31,7 @@
     --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
     /* Layout & Elevation */
-    --container-max: 1220px;
+    --container-max: 1600px;
     --header-height: 108px;
     --radius-sm: 8px;
     --radius-md: 12px;
@@ -127,7 +127,7 @@ textarea {
     width: 100%;
     max-width: var(--container-max);
     margin: 0 auto;
-    padding-inline: 24px;
+    padding-inline: clamp(20px, 3vw, 48px);
 }
 
 .section {
@@ -365,7 +365,7 @@ textarea {
 .nav-list {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: clamp(20px, 2vw, 34px);
 }
 
 .nav-link {
@@ -534,7 +534,7 @@ textarea {
 
 .hero-subtitle {
     margin-top: 18px;
-    max-width: 560px;
+    max-width: 640px;
     font-size: 1.08rem;
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.92);
@@ -671,8 +671,13 @@ textarea {
 .about-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 48px;
+    gap: clamp(32px, 3.5vw, 64px);
     align-items: start;
+}
+
+.about-content .lead-text,
+.about-content .body-text {
+    max-width: 68ch;
 }
 
 .about-media {
@@ -877,8 +882,12 @@ textarea {
 .why-layout {
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 44px;
+    gap: clamp(32px, 3.5vw, 60px);
     align-items: start;
+}
+
+.why-intro .body-text {
+    max-width: 62ch;
 }
 
 .values-panel {
@@ -1078,8 +1087,13 @@ textarea {
 .lab-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 44px;
+    gap: clamp(32px, 3.5vw, 60px);
     align-items: center;
+}
+
+.lab-content .lead-text,
+.lab-content .body-text {
+    max-width: 66ch;
 }
 
 .lab-capabilities {
@@ -1283,7 +1297,7 @@ textarea {
 .cta-inner {
     position: relative;
     z-index: 1;
-    max-width: 740px;
+    max-width: 820px;
     text-align: center;
 }
 
@@ -1334,7 +1348,7 @@ textarea {
     padding-block: 60px 44px;
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 56px;
+    gap: clamp(36px, 4vw, 72px);
     align-items: start;
 }
 
@@ -1360,7 +1374,7 @@ textarea {
 }
 
 .footer-description {
-    max-width: 440px;
+    max-width: 480px;
     font-size: 0.89rem;
     line-height: 1.65;
     color: rgba(229, 231, 235, 0.85);
@@ -1398,6 +1412,7 @@ textarea {
     display: flex;
     flex-direction: column;
     gap: 14px;
+    max-width: 580px;
     font-size: 0.89rem;
     line-height: 1.6;
 }
