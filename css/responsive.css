@@ -3,33 +3,27 @@
    Desktop (>=1025px) | Tablet (<=1024px) | Mobile (<=820px / <=640px)
    ========================================================================== */
 
-/* Medium Laptops & Narrow Desktops */
-@media (max-width: 1260px) {
-    .utility-badges {
-        margin-left: auto;
-    }
-
-    .utility-contacts {
-        margin-right: 0;
-    }
-}
-
 /* Tablet & Small Laptop */
 @media (max-width: 1024px) {
     :root {
-        --header-height: 118px;
+        --header-height: 90px;
     }
 
-    .header-main-bar {
-        height: 84px;
+    .header-inner {
+        min-height: 86px;
     }
 
     .brand-logo {
         height: 72px;
     }
 
-    .utility-badges {
-        font-size: 0.74rem;
+    .header-utility-inline {
+        font-size: 0.73rem;
+        gap: 4px 8px;
+    }
+
+    .header-nav-row {
+        gap: 18px;
     }
 
     .section {
@@ -88,16 +82,16 @@
 }
 
 @media (max-width: 940px) {
-    .utility-contacts {
-        display: none;
-    }
-
     .header-inner {
         gap: 16px;
     }
 
     .brand-logo {
         height: 60px;
+    }
+
+    .header-nav-row {
+        gap: 14px;
     }
 
     .nav-list {
@@ -122,12 +116,20 @@
         --header-height: 72px;
     }
 
-    .header-utility-bar {
-        display: none;
+    .header-inner {
+        min-height: var(--header-height);
+        height: var(--header-height);
+        padding-block: 0;
     }
 
-    .header-main-bar {
-        height: var(--header-height);
+    .header-right {
+        flex-direction: row;
+        align-items: center;
+        gap: 0;
+    }
+
+    .header-utility-inline {
+        display: none;
     }
 
     .brand-logo {

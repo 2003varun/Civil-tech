@@ -32,7 +32,7 @@
 
     /* Layout & Elevation */
     --container-max: 1600px;
-    --header-height: 108px;
+    --header-height: 102px;
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
@@ -278,7 +278,7 @@ textarea {
 }
 
 /* ==========================================================================
-   SECTION 1: TWO-TIER HEADER AND NAVIGATION (HDFC Reference)
+   SECTION 1: UNIFIED HEADER AND NAVIGATION
    ========================================================================== */
 .site-header {
     position: sticky;
@@ -293,61 +293,9 @@ textarea {
     box-shadow: var(--shadow-header);
 }
 
-.header-utility-bar {
-    background-color: var(--surface-white);
-    color: var(--surface-white);
-    font-size: 0.78rem;
-    font-weight: 600;
-    /* text-decoration-color: #002952; */
-    height: 34px;
-    display: flex;
-    align-items: center;
-}
-
-.header-utility-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.utility-badges{
-    display: flex;
-    /* align-items: center; */
-    margin-left: 615px;
-    gap: 10px;
-    white-space: nowrap;
-    color: #002952;
-}
-.utility-contacts {
-    display: flex;
-    margin-right: 120px;
-    gap: 10px;
-    white-space: nowrap;
-    color: #002952;
-}
-.utility-sep {
-    opacity: 0.55;
-}
-
-.utility-contacts a {
-    color: #002952;
-    text-decoration: none;
-}
-
-.utility-contacts a:hover {
-    text-decoration: underline;
-}
-
-.header-main-bar {
-    background-color: var(--surface-white);
-    height: 96px;
-    display: flex;
-    align-items: center;
-}
-
 .header-inner {
-    height: 100%;
+    min-height: 98px;
+    padding-block: 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -367,10 +315,67 @@ textarea {
     object-fit: contain;
 }
 
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    margin-left: auto;
+    min-width: 0;
+}
+
+.header-utility-inline {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--hdfc-blue-deep);
+    margin-right: 56px;
+}
+
+.utility-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+
+}
+
+.utility-contacts {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.utility-sep {
+    opacity: 0.5;
+}
+
+.utility-contacts a {
+    color: var(--hdfc-blue-deep);
+    text-decoration: none;
+}
+
+.utility-contacts a:hover {
+    color: var(--hdfc-blue);
+    text-decoration: underline;
+}
+
+.header-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
 .primary-nav {
     display: flex;
     align-items: center;
-    margin-left: auto;
 }
 
 .nav-list {
@@ -751,7 +756,7 @@ textarea {
 }
 
 .vision-mission-grid {
-    margin-top: 24px;
+    margin-top: 75px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
@@ -775,8 +780,11 @@ textarea {
 
 .vm-block p {
     font-size: 0.89rem;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--text-body);
+    word-spacing: normal;
+    letter-spacing: normal;
+
 }
 
 .about-pillars {
