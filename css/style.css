@@ -311,16 +311,21 @@ textarea {
     gap: 16px;
 }
 
-.utility-badges,
-.utility-contacts {
+.utility-badges{
     display: flex;
     /* align-items: center; */
-    margin-left: 250px;
+    margin-left: 720px;
     gap: 10px;
     white-space: nowrap;
     color: #002952;
 }
-
+.utility-contacts {
+    display: flex;
+    margin-left: -20px;
+    gap: 10px;
+    white-space: nowrap;
+    color: #002952;
+}
 .utility-sep {
     opacity: 0.55;
 }
@@ -336,7 +341,7 @@ textarea {
 
 .header-main-bar {
     background-color: var(--surface-white);
-    height: 90px;
+    height: 96px;
     display: flex;
     align-items: center;
 }
@@ -357,7 +362,7 @@ textarea {
 }
 
 .brand-logo {
-    height: 58px;
+    height: 85px;
     width: auto;
     object-fit: contain;
 }
@@ -535,7 +540,11 @@ textarea {
     line-height: 1.15;
     letter-spacing: -0.02em;
     color: var(--surface-white);
-    max-width: 17ch;
+    display: block;
+}
+
+.hero-title span {
+    display: block;
 }
 
 .hero-subtitle {
@@ -544,6 +553,7 @@ textarea {
     font-size: 1.08rem;
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.92);
+    display: block;
 }
 
 .hero-actions {
@@ -1353,7 +1363,7 @@ textarea {
 }
 
 .footer-grid {
-    padding-block: 60px 44px;
+    padding-block: 24px 18px;
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(36px, 4vw, 72px);
@@ -1362,14 +1372,14 @@ textarea {
 
 .footer-logo-box {
     display: inline-block;
-    padding: 10px 16px;
+    padding: 8px 14px;
     background-color: var(--surface-white);
     border-radius: var(--radius-sm);
-    margin-bottom: 16px;
+    margin-bottom: 10px;
 }
 
 .footer-logo {
-    height: 44px;
+    height: 70px;
     width: auto;
 }
 
@@ -1378,7 +1388,7 @@ textarea {
     font-size: 0.96rem;
     font-weight: 700;
     color: var(--surface-white);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .footer-description {
@@ -1386,14 +1396,19 @@ textarea {
     font-size: 0.89rem;
     line-height: 1.65;
     color: rgba(229, 231, 235, 0.85);
+    text-align: justify;
+}
+
+.footer-col {
+    padding-left: clamp(24px, 5vw, 72px);
 }
 
 .footer-heading {
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--surface-white);
-    margin-bottom: 16px;
-    padding-bottom: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -1419,7 +1434,7 @@ textarea {
     font-style: normal;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
     max-width: 580px;
     font-size: 0.89rem;
     line-height: 1.6;
@@ -1451,7 +1466,7 @@ textarea {
 
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    padding-block: 20px;
+    padding-block: 10px;
     background-color: var(--hdfc-footer-bottom);
 }
 

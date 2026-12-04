@@ -6,11 +6,15 @@
 /* Tablet & Small Laptop */
 @media (max-width: 1024px) {
     :root {
-        --header-height: 104px;
+        --header-height: 118px;
     }
 
     .header-main-bar {
-        height: 70px;
+        height: 84px;
+    }
+
+    .brand-logo {
+        height: 72px;
     }
 
     .utility-badges {
@@ -66,6 +70,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 32px;
     }
+
+    .footer-col {
+        padding-left: 0;
+    }
 }
 
 @media (max-width: 940px) {
@@ -86,6 +94,10 @@
 
     .header-main-bar {
         height: var(--header-height);
+    }
+
+    .brand-logo {
+        height: 60px;
     }
 
     .nav-toggle {
@@ -155,7 +167,7 @@
     }
 
     .brand-logo {
-        height: 44px;
+        height: 54px;
     }
 
     .hero-section {
@@ -209,7 +221,7 @@
     }
 
     .footer-grid {
-        padding-block: 44px 32px;
+        padding-block: 20px 16px;
     }
 
     .footer-bottom-inner {
@@ -237,7 +249,7 @@
 
 @media (max-width: 400px) {
     .brand-logo {
-        height: 38px;
+        height: 48px;
     }
 
     .credential-item {
