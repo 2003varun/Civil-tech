@@ -318,7 +318,7 @@ textarea {
 .header-right {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: stretch;
     justify-content: center;
     gap: 6px;
     margin-left: auto;
@@ -326,22 +326,22 @@ textarea {
 }
 
 .header-utility-inline {
+    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 4px 10px;
+    gap: 2px 12px;
     font-size: 0.78rem;
     font-weight: 600;
     color: var(--hdfc-blue-deep);
-    margin-right: 40px;
 }
 
 
 .utility-badges {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     white-space: nowrap;
 
 }
@@ -369,10 +369,11 @@ textarea {
 }
 
 .header-nav-row {
+    width: 100%;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 24px;
+    justify-content: space-between;
+    gap: 18px;
 }
 
 .primary-nav {
@@ -383,7 +384,7 @@ textarea {
 .nav-list {
     display: flex;
     align-items: center;
-    gap: clamp(20px, 2vw, 34px);
+    gap: clamp(16px, 1vw, 34px);
 }
 
 .nav-link {

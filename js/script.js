@@ -214,7 +214,7 @@
             .map((id) => document.querySelector(id))
             .filter(Boolean);
 
-        if (!sections.length) return;
+        if (sections.length < 2) return;
 
         function setActiveLink(activeId) {
             elements.navLinks.forEach((link) => {

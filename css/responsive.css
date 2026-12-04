@@ -203,6 +203,10 @@
         padding-block: 52px;
     }
 
+    .section-title {
+        font-size: clamp(1.45rem, 5.2vw, 1.75rem);
+    }
+
     .brand-logo {
         height: 54px;
     }
