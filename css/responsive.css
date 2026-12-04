@@ -3,6 +3,17 @@
    Desktop (>=1025px) | Tablet (<=1024px) | Mobile (<=820px / <=640px)
    ========================================================================== */
 
+/* Medium Laptops & Narrow Desktops */
+@media (max-width: 1260px) {
+    .utility-badges {
+        margin-left: auto;
+    }
+
+    .utility-contacts {
+        margin-right: 0;
+    }
+}
+
 /* Tablet & Small Laptop */
 @media (max-width: 1024px) {
     :root {
@@ -80,6 +91,29 @@
     .utility-contacts {
         display: none;
     }
+
+    .header-inner {
+        gap: 16px;
+    }
+
+    .brand-logo {
+        height: 60px;
+    }
+
+    .nav-list {
+        gap: 14px;
+    }
+
+    .nav-link {
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .header-cta {
+        padding: 9px 16px;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
 }
 
 /* Mobile Navigation & Stacked Layouts */
@@ -143,6 +177,7 @@
         display: block;
         padding: 14px 4px;
         font-size: 1rem;
+        white-space: normal;
         border-bottom: 1px solid var(--hdfc-border);
     }
 
@@ -227,6 +262,7 @@
     .footer-bottom-inner {
         flex-direction: column;
         align-items: flex-start;
+        padding-right: 54px;
     }
 
     .modal-dialog {
@@ -250,6 +286,10 @@
 @media (max-width: 400px) {
     .brand-logo {
         height: 48px;
+    }
+
+    .footer-address {
+        font-size: 0.82rem;
     }
 
     .credential-item {

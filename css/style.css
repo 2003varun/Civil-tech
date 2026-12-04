@@ -314,14 +314,14 @@ textarea {
 .utility-badges{
     display: flex;
     /* align-items: center; */
-    margin-left: 720px;
+    margin-left: 615px;
     gap: 10px;
     white-space: nowrap;
     color: #002952;
 }
 .utility-contacts {
     display: flex;
-    margin-left: -20px;
+    margin-right: 120px;
     gap: 10px;
     white-space: nowrap;
     color: #002952;
