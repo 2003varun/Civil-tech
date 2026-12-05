@@ -401,8 +401,8 @@ textarea {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 18px;
+    justify-content: flex-end;
+    gap: 22px;
 }
 
 .primary-nav {
@@ -413,7 +413,7 @@ textarea {
 .nav-list {
     display: flex;
     align-items: center;
-    gap: clamp(16px, 1vw, 34px);
+    gap: 22px;
 }
 
 .nav-link {
