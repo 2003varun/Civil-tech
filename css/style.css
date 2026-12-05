@@ -829,7 +829,7 @@ textarea {
     color: var(--text-body);
     word-spacing: normal;
     letter-spacing: normal;
-
+text-align: justify;
 }
 
 .about-pillars {
