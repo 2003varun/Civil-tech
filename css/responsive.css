@@ -54,16 +54,23 @@
 
     .about-grid,
     .why-layout,
-    .lab-grid,
-    .contact-page-grid {
+    .lab-grid {
         grid-template-columns: 1fr;
         gap: 34px;
+    }
+
+    .contact-panel-shell {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 28px;
+        padding: 28px;
     }
 
     .service-card {
         flex: 0 1 calc((100% - 22px) / 2);
     }
 
+    .lab-gallery,
+    .gallery-photo-grid,
     .sector-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -88,6 +95,11 @@
 }
 
 @media (max-width: 900px) {
+    .contact-panel-shell {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+
     .footer-grid {
         grid-template-columns: 1fr;
     }
@@ -281,12 +293,26 @@
     .strengths-grid,
     .numbers-grid,
     .lab-gallery,
+    .gallery-photo-grid,
     .sector-gallery,
     .sectors-grid,
     .footer-grid,
     .footer-address-cards,
     .form-row {
         grid-template-columns: 1fr;
+    }
+
+    .lightbox-dialog {
+        padding: 14px;
+    }
+
+    .lightbox-stage {
+        gap: 8px;
+    }
+
+    .lightbox-nav {
+        width: 36px;
+        height: 36px;
     }
 
     .service-card {
@@ -318,9 +344,24 @@
         padding-right: 54px;
     }
 
+    .contact-showcase-section.section {
+        padding-block: 20px 48px;
+    }
+
+    .contact-panel-shell {
+        padding: 22px 16px;
+        border-radius: 18px;
+        gap: 24px;
+    }
+
+    .contact-direct-value {
+        font-size: 0.84rem;
+    }
+
     .modal-dialog,
     .contact-form-card {
         padding: 22px 18px;
+        border-radius: 14px;
     }
 
     .modal-actions {

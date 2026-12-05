@@ -43,7 +43,7 @@
                                 <li><a href="services.html" class="nav-link" data-nav-page="services.html">Services</a></li>
                                 <li><a href="laboratory.html" class="nav-link" data-nav-page="laboratory.html">Laboratory</a></li>
                                 <li><a href="gallery.html" class="nav-link" data-nav-page="gallery.html">Gallery</a></li>
-                                <li><a href="contact.html" class="nav-link" data-nav-page="contact.html">Contact</a></li>
+                                <li><a href="contact.html#footer-contact" class="nav-link" data-nav-page="contact.html">Location</a></li>
                             </ul>
                             <div class="nav-mobile-cta">
                                 <a href="contact.html" class="btn btn-primary btn-block" data-close-nav>Get in Touch</a>
@@ -412,21 +412,31 @@
     }
 
     function initSmoothScroll() {
-        const anchorLinks = document.querySelectorAll('a[href^="#"]:not([data-open-inquiry])');
+        const anchorLinks = document.querySelectorAll('a[href*="#"]:not([data-open-inquiry])');
 
         anchorLinks.forEach((link) => {
             link.addEventListener('click', (event) => {
-                const targetId = link.getAttribute('href');
-                if (!targetId || targetId === '#') return;
+                const rawHref = link.getAttribute('href');
+                if (!rawHref || rawHref === '#') return;
 
-                const targetEl = document.querySelector(targetId);
+                let resolved;
+                try {
+                    resolved = new URL(link.href, window.location.href);
+                } catch {
+                    return;
+                }
+
+                if (resolved.pathname !== window.location.pathname || !resolved.hash) return;
+
+                const targetEl = document.querySelector(resolved.hash);
                 if (!targetEl) return;
 
                 event.preventDefault();
+                setMobileNavOpen(false);
                 scrollToSection(targetEl, true);
 
-                if (window.location.hash !== targetId) {
-                    history.pushState(null, '', targetId);
+                if (window.location.hash !== resolved.hash) {
+                    history.pushState(null, '', resolved.hash);
                 }
             });
         });
@@ -439,6 +449,13 @@
                 scrollToSection(targetEl, true);
             }
         });
+
+        if (window.location.hash) {
+            const initialTarget = document.querySelector(window.location.hash);
+            if (initialTarget) {
+                requestAnimationFrame(() => scrollToSection(initialTarget, true));
+            }
+        }
     }
 
     function initScrollSpy() {
@@ -714,6 +731,115 @@
     }
 
     /* ----------------------------------------------------------------------
+       7. Gallery Lightbox Preview (Independent Category Groups)
+       ---------------------------------------------------------------------- */
+    function initGalleryLightbox() {
+        const lightbox = document.getElementById('gallery-lightbox');
+        const grids = Array.from(document.querySelectorAll('[data-gallery-grid]'));
+        if (!lightbox || !grids.length) return;
+
+        const imgEl = document.getElementById('lightbox-img');
+        const captionEl = document.getElementById('lightbox-caption');
+        const titleEl = document.getElementById('lightbox-title');
+        const counterEl = document.getElementById('lightbox-counter');
+        const closeBtn = document.getElementById('lightbox-close-btn');
+        const prevBtn = document.getElementById('lightbox-prev-btn');
+        const nextBtn = document.getElementById('lightbox-next-btn');
+
+        let activeItems = [];
+        let activeIndex = 0;
+        let activeCategory = '';
+        let lastTrigger = null;
+
+        function setPageInert(isInert) {
+            const targets = [
+                elements.header,
+                elements.main,
+                elements.footer,
+                elements.backToTop
+            ].filter(Boolean);
+            targets.forEach((node) => {
+                node.inert = isInert;
+                if (isInert) node.setAttribute('aria-hidden', 'true');
+                else node.removeAttribute('aria-hidden');
+            });
+        }
+
+        function renderSlide() {
+            const current = activeItems[activeIndex];
+            if (!current || !imgEl) return;
+            imgEl.src = current.src;
+            imgEl.alt = current.alt;
+            if (captionEl) captionEl.textContent = current.alt;
+            if (titleEl) titleEl.textContent = activeCategory;
+            if (counterEl) counterEl.textContent = `${activeIndex + 1} / ${activeItems.length}`;
+        }
+
+        function openLightbox(category, items, startIndex, triggerEl) {
+            if (!items.length) return;
+            activeCategory = category;
+            activeItems = items;
+            activeIndex = startIndex;
+            lastTrigger = triggerEl || document.activeElement;
+            renderSlide();
+            lightbox.hidden = false;
+            document.body.classList.add('modal-open');
+            setPageInert(true);
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeLightbox() {
+            if (lightbox.hidden) return;
+            lightbox.hidden = true;
+            document.body.classList.remove('modal-open');
+            setPageInert(false);
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+                lastTrigger.focus();
+            }
+        }
+
+        function stepSlide(delta) {
+            if (!activeItems.length) return;
+            activeIndex = (activeIndex + delta + activeItems.length) % activeItems.length;
+            renderSlide();
+        }
+
+        grids.forEach((grid) => {
+            const category = grid.getAttribute('data-gallery-grid') || 'Gallery';
+            const cards = Array.from(grid.querySelectorAll('.gallery-photo-card'));
+            const items = cards
+                .map((card) => {
+                    const thumb = card.querySelector('img');
+                    return thumb ? { src: thumb.getAttribute('src') || '', alt: thumb.getAttribute('alt') || category } : null;
+                })
+                .filter(Boolean);
+
+            cards.forEach((card, index) => {
+                card.addEventListener('click', () => openLightbox(category, items, index, card));
+            });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (prevBtn) prevBtn.addEventListener('click', () => stepSlide(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepSlide(1));
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (lightbox.hidden) return;
+            if (event.key === 'Escape') {
+                closeLightbox();
+            } else if (event.key === 'ArrowLeft') {
+                stepSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                stepSlide(1);
+            }
+        });
+    }
+
+    /* ----------------------------------------------------------------------
        Initialize All Modules
        ---------------------------------------------------------------------- */
     async function init() {
@@ -736,6 +862,7 @@
         initScrollSpy();
         initScrollReveal();
         initInquiryModal();
+        initGalleryLightbox();
     }
 
     if (document.readyState === 'loading') {
