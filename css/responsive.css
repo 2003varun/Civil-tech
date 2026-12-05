@@ -18,7 +18,8 @@
     }
 
     .header-utility-inline {
-        font-size: 0.73rem;
+        font-size: 0.72rem;
+        line-height: 1.35;
         gap: 4px 8px;
     }
 
@@ -53,7 +54,8 @@
 
     .about-grid,
     .why-layout,
-    .lab-grid {
+    .lab-grid,
+    .contact-page-grid {
         grid-template-columns: 1fr;
         gap: 34px;
     }
@@ -72,12 +74,22 @@
     }
 
     .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px;
+        grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+        gap: 28px;
     }
 
-    .footer-col {
-        padding-left: 0;
+    .footer-address-cards {
+        gap: 14px;
+    }
+
+    .footer-address-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 900px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -117,19 +129,43 @@
     }
 
     .header-inner {
-        min-height: var(--header-height);
-        height: var(--header-height);
+        min-height: 0;
+        height: auto;
         padding-block: 0;
-    }
-
-    .header-right {
-        flex-direction: row;
-        align-items: center;
+        flex-wrap: wrap;
         gap: 0;
     }
 
+    .header-right {
+        display: contents;
+    }
+
     .header-utility-inline {
-        display: none;
+        order: -1;
+        flex: 0 0 100%;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding-block: 5px;
+        font-size: 0.72rem;
+        line-height: 1.3;
+        border-bottom: 1px solid var(--hdfc-border);
+    }
+
+    .utility-badges {
+        justify-content: center;
+    }
+
+    .brand-link {
+        order: 1;
+        padding-block: 7px;
+    }
+
+    .header-nav-row {
+        order: 2;
+        width: auto;
+        margin-left: auto;
+        padding-block: 7px;
     }
 
     .brand-logo {
@@ -207,6 +243,16 @@
         font-size: clamp(1.45rem, 5.2vw, 1.75rem);
     }
 
+    .header-utility-inline {
+        font-size: 0.68rem;
+        padding-block: 4px;
+    }
+
+    .brand-link,
+    .header-nav-row {
+        padding-block: 6px;
+    }
+
     .brand-logo {
         height: 54px;
     }
@@ -238,6 +284,7 @@
     .sector-gallery,
     .sectors-grid,
     .footer-grid,
+    .footer-address-cards,
     .form-row {
         grid-template-columns: 1fr;
     }
@@ -262,7 +309,7 @@
     }
 
     .footer-grid {
-        padding-block: 20px 16px;
+        padding-block: 28px 22px;
     }
 
     .footer-bottom-inner {
@@ -271,7 +318,8 @@
         padding-right: 54px;
     }
 
-    .modal-dialog {
+    .modal-dialog,
+    .contact-form-card {
         padding: 22px 18px;
     }
 
@@ -294,7 +342,8 @@
         height: 48px;
     }
 
-    .footer-address {
+    .footer-address,
+    .footer-contact-details {
         font-size: 0.82rem;
     }
 

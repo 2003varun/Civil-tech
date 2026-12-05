@@ -136,6 +136,7 @@ textarea {
 
 .section-white {
     background-color: var(--surface-white);
+    margin-top: 5px;
 }
 
 .section-soft {
@@ -187,14 +188,32 @@ textarea {
     font-weight: 600;
     color: var(--hdfc-blue);
     line-height: 1.62;
-    text-align: justify;
+    text-align: left;
 }
 
 .body-text {
-    margin-top: 12px;
+    margin-top: 14px;
     color: var(--text-body);
     line-height: 1.7;
     text-align: justify;
+}
+
+.section-title + .body-text {
+    margin-top: 16px;
+}
+
+.quote {
+    margin: 28px auto 0;
+    max-width: 78ch;
+    color: red;
+    line-height: 1.7;
+    text-align: center;
+    font-family: 'Lucida Sans',
+                 'Lucida Sans Regular', 
+                 'Lucida Grande', 
+                 'Lucida Sans Unicode', 
+                 Geneva, Verdana, sans-serif;
+    font-weight: 900;
 }
 
 /* Buttons (HDFC 8px rounded buttons) */
@@ -280,6 +299,12 @@ textarea {
 /* ==========================================================================
    SECTION 1: UNIFIED HEADER AND NAVIGATION
    ========================================================================== */
+#site-header-placeholder {
+    min-height: var(--header-height);
+    background-color: var(--surface-white);
+    border-bottom: 1px solid var(--hdfc-border);
+}
+
 .site-header {
     position: sticky;
     top: 0;
@@ -320,7 +345,7 @@ textarea {
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
     margin-left: auto;
     min-width: 0;
 }
@@ -329,11 +354,13 @@ textarea {
     width: 100%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     flex-wrap: wrap;
     gap: 2px 12px;
     font-size: 0.78rem;
     font-weight: 600;
+    line-height: 1.35;
+    text-align: right;
     color: var(--hdfc-blue-deep);
 }
 
@@ -341,9 +368,11 @@ textarea {
 .utility-badges {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 10px;
-    white-space: nowrap;
-
+    white-space: normal;
+    color: red;
+    font-size: 13px;
 }
 
 .utility-contacts {
@@ -429,7 +458,7 @@ textarea {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 15px;
     flex-shrink: 0;
 }
 
@@ -562,6 +591,7 @@ textarea {
     line-height: 1.65;
     color: rgba(255, 255, 255, 0.92);
     display: block;
+    text-align: justify;
 }
 
 .hero-actions {
@@ -699,15 +729,27 @@ textarea {
     align-items: start;
 }
 
+.about-grid:not(:has(.about-media > *)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .about-content .lead-text,
 .about-content .body-text {
     max-width: 68ch;
+}
+
+.about-grid:not(:has(.about-media > *)) .about-content .body-text {
+    max-width: none;
 }
 
 .about-media {
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+.about-media:not(:has(*)) {
+    display: none;
 }
 
 .about-media .hero-credentials {
@@ -759,19 +801,19 @@ textarea {
 }
 
 .vision-mission-grid {
-    margin-top: 75px;
+    margin-top: 28px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 20px;
 }
 
 .vm-block {
-    padding: 18px;
+    padding: 20px 22px;
     background-color: var(--hdfc-ice-soft);
     border: 1px solid var(--hdfc-border);
     border-left: 4px solid var(--hdfc-blue);
     border-radius: var(--radius-sm);
-    text-align: justify;
+    text-align: left;
 }
 
 .vm-block h3 {
@@ -943,8 +985,9 @@ textarea {
 
 .values-list li {
     position: relative;
-    padding-left: 18px;
+    padding-left: 20px;
     font-size: 0.92rem;
+    line-height: 1.55;
     color: var(--text-body);
 }
 
@@ -952,7 +995,7 @@ textarea {
     content: "";
     position: absolute;
     left: 0;
-    top: 9px;
+    top: 0.55em;
     width: 7px;
     height: 7px;
     border-radius: 2px;
@@ -972,8 +1015,10 @@ textarea {
 
 .quality-quote p {
     font-size: 0.92rem;
+    line-height: 1.65;
     font-style: italic;
     color: var(--text-body);
+    text-align: left;
 }
 
 .quality-quote span {
@@ -1028,7 +1073,7 @@ textarea {
     font-size: 0.89rem;
     line-height: 1.58;
     color: var(--text-muted);
-    text-align: justify;
+    text-align: left;
 }
 
 .associations-strip {
@@ -1115,11 +1160,15 @@ textarea {
 /* ==========================================================================
    SECTION 6: LABORATORY AND TESTING FACILITIES
    ========================================================================== */
+#laboratory.section {
+    padding-top: 28px;
+}
+
 .lab-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(32px, 3.5vw, 60px);
-    align-items: center;
+    align-items: start;
 }
 
 .lab-content .lead-text,
@@ -1371,16 +1420,26 @@ textarea {
    ========================================================================== */
 .site-footer {
     background-color: var(--hdfc-footer-bg);
+    background-image:
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(0, 76, 143, 0.22) 0%, transparent 50%),
+        linear-gradient(135deg, #121D2D 0%, #1B2A3E 52%, #1E324C 100%);
     color: var(--text-light);
     border-top: 4px solid var(--hdfc-red);
 }
 
 .footer-grid {
-    padding-block: 24px 18px;
+    padding-block: 36px 30px;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: clamp(36px, 4vw, 72px);
-    align-items: start;
+    grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(28px, 3.5vw, 56px);
+    align-items: stretch;
+}
+
+.footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .footer-logo-box {
@@ -1388,32 +1447,122 @@ textarea {
     padding: 8px 14px;
     background-color: var(--surface-white);
     border-radius: var(--radius-sm);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .footer-logo {
-    height: 70px;
+    height: 62px;
     width: auto;
 }
 
 .footer-company-name {
     font-family: var(--font-heading);
-    font-size: 0.96rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--surface-white);
-    margin-bottom: 6px;
+    margin-bottom: 0;
 }
 
-.footer-description {
-    max-width: 480px;
-    font-size: 0.89rem;
-    line-height: 1.65;
-    color: rgba(229, 231, 235, 0.85);
-    text-align: justify;
+.footer-divider {
+    width: 100%;
+    max-width: 380px;
+    height: 1px;
+    border: 0;
+    margin: 14px 0;
+    background: linear-gradient(90deg, rgba(147, 197, 253, 0.38) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.footer-contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
 }
 
 .footer-col {
-    padding-left: clamp(24px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.footer-address-cards {
+    font-style: normal;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.footer-address-card {
+    padding: 20px 22px;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(56, 189, 248, 0.04) 100%);
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--transition-base),
+                border-color var(--transition-base),
+                background var(--transition-base),
+                filter var(--transition-base),
+                box-shadow var(--transition-base);
+}
+
+.footer-address-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.6);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.1) 0%, rgba(56, 189, 248, 0.1) 100%);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.footer-address-card:hover .footer-card-icon {
+    background-color: rgba(56, 189, 248, 0.22);
+    border-color: rgba(56, 189, 248, 0.5);
+}
+
+.footer-address-card:focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 3px;
+    border-color: rgba(56, 189, 248, 0.7);
+}
+
+.footer-address-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-card-icon {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background-color: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #38BDF8;
+    flex-shrink: 0;
+}
+
+.footer-card-title {
+    font-family: var(--font-heading);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--surface-white);
+}
+
+.footer-card-text {
+    font-size: 0.89rem;
+    line-height: 1.65;
+    color: rgba(229, 231, 235, 0.9);
 }
 
 .footer-heading {
@@ -1455,15 +1604,14 @@ textarea {
 
 .contact-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
-    color: rgba(229, 231, 235, 0.9);
+    color: rgba(229, 231, 235, 0.92);
 }
 
 .contact-row svg {
-    margin-top: 3px;
     flex-shrink: 0;
-    color: #93C5FD;
+    color: #38BDF8;
 }
 
 .contact-row a {
@@ -1473,13 +1621,13 @@ textarea {
 }
 
 .contact-row a:hover {
-    color: #93C5FD;
+    color: #7DD3FC;
     text-decoration: underline;
 }
 
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
-    padding-block: 10px;
+    padding-block: 14px;
     background-color: var(--hdfc-footer-bottom);
 }
 
@@ -1490,11 +1638,102 @@ textarea {
     align-items: center;
     gap: 12px;
     font-size: 0.84rem;
-    color: rgba(229, 231, 235, 0.8);
+    color: rgba(229, 231, 235, 0.82);
 }
 
 .footer-accreditation-note {
     color: #CBD5E1;
+}
+
+/* ==========================================================================
+   MULTI-PAGE SUBPAGE BANNER & CONTACT PAGE LAYOUT
+   ========================================================================== */
+.page-banner {
+    min-height: 290px;
+    padding-block: 48px;
+}
+
+.page-banner .hero-title {
+    font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+}
+
+.contact-page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(28px, 3.5vw, 52px);
+    align-items: start;
+}
+
+.contact-info-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-detail-card {
+    padding: 22px 24px;
+    background-color: var(--hdfc-ice-soft);
+    border: 1px solid var(--hdfc-border);
+    border-left: 4px solid var(--hdfc-blue);
+    border-radius: var(--radius-md);
+}
+
+.contact-detail-card h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+    margin-bottom: 12px;
+}
+
+.contact-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.93rem;
+    color: var(--text-body);
+}
+
+.contact-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.contact-detail-item svg {
+    margin-top: 3px;
+    flex-shrink: 0;
+    color: var(--hdfc-blue);
+}
+
+.contact-detail-item a {
+    color: var(--hdfc-blue);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-detail-item a:hover {
+    text-decoration: underline;
+}
+
+.contact-form-card {
+    padding: 30px;
+    background-color: var(--surface-white);
+    border: 1px solid var(--hdfc-border);
+    border-top: 4px solid var(--hdfc-red);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+}
+
+.contact-form-card h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--hdfc-blue-deep);
+    margin-bottom: 8px;
+}
+
+.contact-form-card .modal-description {
+    margin-bottom: 20px;
 }
 
 /* ==========================================================================

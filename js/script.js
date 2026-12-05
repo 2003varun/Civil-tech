@@ -10,6 +10,164 @@
     const MOBILE_BREAKPOINT = 820;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    const PARTIAL_CONFIG = {
+        header: {
+            placeholderId: 'site-header-placeholder',
+            existingSelector: '#site-header',
+            url: 'partials/header.html'
+        },
+        footer: {
+            placeholderId: 'site-footer-placeholder',
+            existingSelector: '#footer-contact',
+            url: 'partials/footer.html'
+        }
+    };
+
+    const HEADER_FALLBACK_HTML = `
+        <header class="site-header" id="site-header">
+            <div class="container header-inner">
+                <a href="index.html" class="brand-link" aria-label="Civil Tech Consultants and Engineers — Home">
+                    <img src="images/logo/logo-with-gap.png" alt="Civil Tech Consultants and Engineers" class="brand-logo" width="1000" height="401">
+                </a>
+                <div class="header-right">
+                    <div class="header-utility-inline">
+                        <div class="utility-badges">
+                            <span><strong>NABL Accredited Testing Laboratory as per ISO/IEC 17025 | ISO 9001:2015 Certified Company</strong></span>
+                        </div>
+                    </div>
+                    <div class="header-nav-row">
+                        <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+                            <ul class="nav-list">
+                                <li><a href="index.html" class="nav-link" data-nav-page="index.html">Home</a></li>
+                                <li><a href="about.html" class="nav-link" data-nav-page="about.html">About Us</a></li>
+                                <li><a href="services.html" class="nav-link" data-nav-page="services.html">Services</a></li>
+                                <li><a href="laboratory.html" class="nav-link" data-nav-page="laboratory.html">Laboratory</a></li>
+                                <li><a href="gallery.html" class="nav-link" data-nav-page="gallery.html">Gallery</a></li>
+                                <li><a href="contact.html" class="nav-link" data-nav-page="contact.html">Contact</a></li>
+                            </ul>
+                            <div class="nav-mobile-cta">
+                                <a href="contact.html" class="btn btn-primary btn-block" data-close-nav>Get in Touch</a>
+                            </div>
+                        </nav>
+                        <div class="header-actions">
+                            <a href="contact.html" class="btn btn-primary header-cta">Get in Touch</a>
+                            <button
+                                type="button"
+                                class="nav-toggle"
+                                id="nav-toggle"
+                                aria-label="Open navigation menu"
+                                aria-expanded="false"
+                                aria-controls="primary-nav"
+                            >
+                                <span class="nav-toggle-bar"></span>
+                                <span class="nav-toggle-bar"></span>
+                                <span class="nav-toggle-bar"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    `.trim();
+
+    const FOOTER_FALLBACK_HTML = `
+        <footer class="site-footer" id="footer-contact">
+            <div class="container footer-grid">
+                <div class="footer-brand-col">
+                    <div class="footer-logo-box">
+                        <img
+                            src="images/logo/alignedlogo.png"
+                            alt="Civil Tech Consultants and Engineers"
+                            class="footer-logo"
+                            width="900"
+                            height="301"
+                        >
+                    </div>
+                    <p class="footer-company-name">Civil-Tech Consultants &amp; Engineers Pvt. Ltd.</p>
+
+                    <hr class="footer-divider" aria-hidden="true">
+
+                    <div class="footer-contact-details">
+                        <div class="contact-row">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <span><a href="tel:+918023223227">080-23223227</a></span>
+                        </div>
+                        <div class="contact-row">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="6" y="2" width="12" height="20" rx="2"/>
+                                <path d="M12 18h.01"/>
+                            </svg>
+                            <span><a href="tel:+919448668728">+91 94486 68728</a> / <a href="tel:+919342839190">+91 93428 39190</a></span>
+                        </div>
+                        <div class="contact-row">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                            <span><a href="mailto:vishwanath.ia@civiltechconsultants.com">vishwanath.ia@civiltechconsultants.com</a></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col footer-addresses-col">
+                    <address class="footer-address-cards">
+                        <a
+                            class="footer-address-card"
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=%2341%2FA%2C%203rd%20Floor%2C%20Patela%20Arcade%2C%201st%20Main%20Road%2C%202nd%20Stage%2C%20Next%20to%20BBMP%20Office%2C%20BDA%20Layout%2C%20Nagarbhavi%2C%20Bangalore%20%E2%80%93%20560%20072%2C%20Karnataka%2C%20India"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Get Google Maps directions to Civil-Tech Office in Nagarbhavi, Bangalore (opens in a new tab)"
+                        >
+                            <div class="footer-address-card-header">
+                                <span class="footer-card-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </span>
+                                <h3 class="footer-card-title">Office</h3>
+                            </div>
+                            <p class="footer-card-text">
+                                #41/A, 3rd Floor, Patela Arcade, 1st Main Road, 2nd Stage, Next to BBMP Office, BDA Layout, Nagarbhavi, Bangalore &ndash; 560 072, Karnataka, India
+                            </p>
+                        </a>
+
+                        <a
+                            class="footer-address-card"
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=%2323%2F14%2C%207th%20Cross%2C%203rd%20Stage%2C%204th%20Block%2C%20Shakthinganapathi%20Nagara%2C%20Basaveshwaranagar%2C%20Bengaluru%20%E2%80%93%20560%20079%2C%20Karnataka%2C%20India"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Get Google Maps directions to Civil-Tech Laboratory in Basaveshwaranagar, Bengaluru (opens in a new tab)"
+                        >
+                            <div class="footer-address-card-header">
+                                <span class="footer-card-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                        <path d="M9 3h6"/>
+                                        <path d="M10 3v6l-5 8.5A2 2 0 0 0 6.7 20.5h10.6a2 2 0 0 0 1.7-3L14 9V3"/>
+                                    </svg>
+                                </span>
+                                <h3 class="footer-card-title">Laboratory</h3>
+                            </div>
+                            <p class="footer-card-text">
+                                #23/14, 7th Cross, 3rd Stage, 4th Block, Shakthinganapathi Nagara, Basaveshwaranagar, Bengaluru &ndash; 560 079, Karnataka, India
+                            </p>
+                        </a>
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="container footer-bottom-inner">
+                    <p>&copy; <span id="current-year">2026</span> Civil-Tech Consultants &amp; Engineers Pvt. Ltd. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    `.trim();
+
+    let sharedPartialsLoaded = false;
+
     const elements = {
         header: document.getElementById('site-header'),
         main: document.getElementById('main-content'),
@@ -21,6 +179,7 @@
         backToTop: document.getElementById('back-to-top'),
         revealItems: Array.from(document.querySelectorAll('.reveal')),
         openInquiryBtn: document.getElementById('open-inquiry-btn'),
+        inquiryTriggers: Array.from(document.querySelectorAll('#open-inquiry-btn, [data-open-inquiry]')),
         inquiryModal: document.getElementById('inquiry-modal'),
         modalDialog: document.querySelector('#inquiry-modal .modal-dialog'),
         closeModalBtn: document.getElementById('modal-close-btn'),
@@ -28,6 +187,77 @@
         formStatus: document.getElementById('form-status'),
         yearEl: document.getElementById('current-year')
     };
+
+    function refreshDynamicElements() {
+        elements.header = document.getElementById('site-header');
+        elements.footer = document.getElementById('footer-contact');
+        elements.navToggle = document.getElementById('nav-toggle');
+        elements.primaryNav = document.getElementById('primary-nav');
+        elements.navLinks = Array.from(document.querySelectorAll('.nav-link'));
+        elements.closeNavTargets = Array.from(document.querySelectorAll('[data-close-nav]'));
+        elements.yearEl = document.getElementById('current-year');
+    }
+
+    async function mountPartial(config, fallbackHtml) {
+        const placeholder = document.getElementById(config.placeholderId);
+        const existingNode = document.querySelector(config.existingSelector);
+
+        if (existingNode) {
+            if (placeholder) {
+                placeholder.remove();
+            }
+            return;
+        }
+
+        if (!placeholder) return;
+
+        let markup = '';
+        try {
+            const response = await fetch(config.url);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status} loading ${config.url}`);
+            }
+            markup = (await response.text()).trim();
+        } catch (err) {
+            console.warn(`Shared partial load failed (${config.url}):`, err);
+            markup = fallbackHtml;
+        }
+
+        if (!markup) {
+            markup = fallbackHtml;
+        }
+
+        // Replace placeholder node directly so sticky <header> sits directly under <body>.
+        if (!document.querySelector(config.existingSelector) && placeholder.isConnected) {
+            placeholder.outerHTML = markup;
+        }
+    }
+
+    function getCurrentPageFilename() {
+        const cleanPath = (window.location.pathname || '').split('?')[0].split('#')[0];
+        const lastSegment = cleanPath.substring(cleanPath.lastIndexOf('/') + 1).toLowerCase();
+        if (!lastSegment || lastSegment === 'index' || lastSegment === 'index.html') {
+            return 'index.html';
+        }
+        return lastSegment.endsWith('.html') ? lastSegment : `${lastSegment}.html`;
+    }
+
+    function initActiveNavigation() {
+        const currentPage = getCurrentPageFilename();
+        elements.navLinks.forEach((link) => {
+            const targetPage = (link.getAttribute('data-nav-page') || link.getAttribute('href') || '')
+                .split('?')[0]
+                .split('#')[0]
+                .toLowerCase();
+            const isMatch = targetPage === currentPage;
+            link.classList.toggle('is-active', isMatch);
+            if (isMatch) {
+                link.setAttribute('aria-current', 'page');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
 
     const state = {
         mobileNavOpen: false,
@@ -59,6 +289,12 @@
     }
 
     function syncMobileNavAccessibility() {
+        if (elements.header && window.innerWidth <= MOBILE_BREAKPOINT) {
+            document.documentElement.style.setProperty('--header-height', `${elements.header.offsetHeight}px`);
+        } else {
+            document.documentElement.style.removeProperty('--header-height');
+        }
+
         if (!elements.primaryNav) return;
 
         const isMobileViewport = window.innerWidth <= MOBILE_BREAKPOINT;
@@ -176,7 +412,7 @@
     }
 
     function initSmoothScroll() {
-        const anchorLinks = document.querySelectorAll('a[href^="#"]');
+        const anchorLinks = document.querySelectorAll('a[href^="#"]:not([data-open-inquiry])');
 
         anchorLinks.forEach((link) => {
             link.addEventListener('click', (event) => {
@@ -377,9 +613,18 @@
     }
 
     function initInquiryModal() {
-        if (!elements.inquiryModal || !elements.openInquiryBtn) return;
+        if (elements.inquiryForm) {
+            elements.inquiryForm.addEventListener('submit', handleInquirySubmit);
+        }
 
-        elements.openInquiryBtn.addEventListener('click', openModal);
+        if (!elements.inquiryModal || !elements.inquiryTriggers.length) return;
+
+        elements.inquiryTriggers.forEach((trigger) => {
+            trigger.addEventListener('click', (event) => {
+                event.preventDefault();
+                openModal();
+            });
+        });
 
         if (elements.closeModalBtn) {
             elements.closeModalBtn.addEventListener('click', closeModal);
@@ -407,10 +652,6 @@
                 setMobileNavOpen(false, { restoreFocus: true });
             }
         });
-
-        if (elements.inquiryForm) {
-            elements.inquiryForm.addEventListener('submit', handleInquirySubmit);
-        }
     }
 
     function handleInquirySubmit(event) {
@@ -475,7 +716,17 @@
     /* ----------------------------------------------------------------------
        Initialize All Modules
        ---------------------------------------------------------------------- */
-    function init() {
+    async function init() {
+        if (!sharedPartialsLoaded) {
+            sharedPartialsLoaded = true;
+            await Promise.all([
+                mountPartial(PARTIAL_CONFIG.header, HEADER_FALLBACK_HTML),
+                mountPartial(PARTIAL_CONFIG.footer, FOOTER_FALLBACK_HTML)
+            ]);
+            refreshDynamicElements();
+        }
+
+        initActiveNavigation();
         initCurrentYear();
         updateScrollUI();
         window.addEventListener('scroll', updateScrollUI, { passive: true });
