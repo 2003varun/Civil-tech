@@ -1302,15 +1302,17 @@ text-align: justify;
 .sectors-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 5px;
 }
 
 .sector-card {
-    padding: 24px 22px;
+    padding: 24px 20px;
     background-color: var(--surface-white);
     border: 1px solid var(--hdfc-border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-card);
+    margin-left: 25px;
+    margin-right: 25px;
     transition: border-color var(--transition-base), transform var(--transition-base);
 }
 
@@ -2001,8 +2003,10 @@ text-align: justify;
 
 .gallery-photo-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-inline: auto;
+    max-width: 960px;
+    gap: 20px;
 }
 
 .gallery-photo-card {
@@ -2036,7 +2040,7 @@ text-align: justify;
 .gallery-photo-card img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     transition: transform 0.35s ease;
 }

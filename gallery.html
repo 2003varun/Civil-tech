@@ -22,6 +22,243 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Gallery-scoped 3x3 card grid, bottom caption overlay & per-image focal points */
+        #gallery-mobile-lab.section {
+            padding-top: 28px;
+        }
+
+        .gallery-grid-3x3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+            max-width: 1040px;
+            margin-inline: auto;
+        }
+
+        .gallery-grid-3x3 .gallery-photo-card {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            padding: 0;
+            margin: 0;
+            border: 1px solid var(--hdfc-border);
+            border-bottom: 3px solid var(--hdfc-blue);
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #0b1d36;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            text-align: left;
+            transition: transform var(--transition-base),
+                        box-shadow var(--transition-base),
+                        border-bottom-color var(--transition-base);
+        }
+
+        .gallery-grid-3x3 .gallery-photo-card::after {
+            content: none;
+        }
+
+        .gallery-grid-3x3 .gallery-photo-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            object-fit: cover;
+            transition: transform 0.38s ease;
+        }
+
+        .gallery-grid-3x3 .gallery-photo-card:hover,
+        .gallery-grid-3x3 .gallery-photo-card:focus-visible {
+            transform: translateY(-3px);
+            border-bottom-color: var(--hdfc-red);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .gallery-grid-3x3 .gallery-photo-card:hover img,
+        .gallery-grid-3x3 .gallery-photo-card:focus-visible img {
+            transform: scale(1.04);
+        }
+
+        .gallery-card-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 36px 16px 14px;
+            background: linear-gradient(180deg, rgba(8, 22, 44, 0) 0%, rgba(8, 22, 44, 0.88) 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            pointer-events: none;
+        }
+
+        .gallery-card-title {
+            font-family: var(--font-heading);
+            font-size: 0.96rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--surface-white);
+        }
+
+        .gallery-card-subtitle {
+            font-size: 0.78rem;
+            font-weight: 500;
+            line-height: 1.3;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        /* Component 1: Mobile Lab individual focal points */
+        #mobile-lab-gallery .gallery-photo-card:nth-child(1) img { object-position: center 46%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(2) img { object-position: center 42%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(3) img { object-position: center 42%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(4) img { object-position: center 50%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(5) img { object-position: center 58%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(6) img { object-position: center 50%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(7) img { object-position: center 44%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(8) img { object-position: center 42%; }
+        #mobile-lab-gallery .gallery-photo-card:nth-child(9) img { object-position: center 72%; }
+
+        /* Component 2: Lab Test individual focal points */
+        #lab-test-gallery .gallery-photo-card:nth-child(1) img { object-position: center 32%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(2) img { object-position: center 22%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(3) img { object-position: center 76%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(4) img { object-position: center 30%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(5) img { object-position: center 50%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(6) img { object-position: center 24%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(7) img { object-position: center 32%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(8) img { object-position: center 52%; }
+        #lab-test-gallery .gallery-photo-card:nth-child(9) img { object-position: center 36%; }
+
+        @media (max-width: 1024px) {
+            .gallery-grid-3x3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #gallery-mobile-lab.section {
+                padding-top: 22px;
+            }
+
+            .gallery-grid-3x3 {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* Scoped Certifications & Accreditations Section */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .cert-card {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            background: var(--surface-white, #ffffff);
+            border: 1px solid var(--hdfc-border, #e2e8f0);
+            border-radius: var(--radius-md, 12px);
+            box-shadow: var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.06));
+            padding: 24px;
+            height: 100%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+            border-color: rgba(27, 54, 93, 0.22);
+        }
+
+        .cert-logo-box {
+            width: 96px;
+            height: 88px;
+            padding: 10px;
+            background: #ffffff;
+            border: 1px solid var(--hdfc-border, #e2e8f0);
+            border-radius: var(--radius-sm, 8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cert-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .cert-body {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            min-width: 0;
+            flex: 1;
+            gap: 6px;
+        }
+
+        .cert-title {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--hdfc-blue-deep, #0b1f3a);
+        }
+
+        .cert-desc {
+            margin: 0;
+            font-size: 0.92rem;
+            line-height: 1.5;
+            color: var(--text-muted, #475569);
+        }
+
+        .cert-view-link {
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--hdfc-red, #d71920);
+            cursor: default;
+            text-decoration: none;
+        }
+
+        a.cert-view-link {
+            cursor: pointer;
+        }
+
+        a.cert-view-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .cert-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .cert-card {
+                padding: 18px;
+                gap: 16px;
+            }
+
+            .cert-logo-box {
+                width: 80px;
+                height: 76px;
+                padding: 8px;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- SECTION 1: UNIFIED HEADER AND NAVIGATION -->
@@ -63,36 +300,69 @@
                     </p>
                 </header>
 
-                <div class="gallery-photo-grid reveal" id="mobile-lab-gallery" data-gallery-grid="Mobile Lab">
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 1">
-                        <img src="images/gallery/mobile-lab/mobil-lab1.jpg" alt="Civil-Tech Mobile Laboratory unit on site" loading="lazy">
+                <div class="gallery-grid-3x3 reveal" id="mobile-lab-gallery" data-gallery-grid="Mobile Lab">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab Unit — Field Equipment Setup">
+                        <img src="images/gallery/mobile-lab/mobil-lab1.jpg" alt="Civil-Tech Mobile Laboratory unit on site with field testing cylinder" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Mobile Lab Unit</span>
+                            <span class="gallery-card-subtitle">Field Equipment Setup</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 2">
-                        <img src="images/gallery/mobile-lab/mobil-lab2.jpg" alt="Mobile Laboratory equipment setup and testing instruments" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Sub-Grade Soil Testing — Field Pit & Core Sampling">
+                        <img src="images/gallery/mobile-lab/mobil-lab2.jpg" alt="Engineers conducting field pit excavation and sub-grade soil testing beside Civil-Tech vehicle" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Sub-Grade Soil Testing</span>
+                            <span class="gallery-card-subtitle">Field Pit &amp; Core Sampling</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 3">
-                        <img src="images/gallery/mobile-lab/mobile-lab3.jpg" alt="Mobile Laboratory vehicle deployed for field QA/QC testing" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Core Extraction — Field Drilling Operations">
+                        <img src="images/gallery/mobile-lab/mobile-lab3.png" alt="Engineers extracting pavement concrete core sample on site beside Mobile Lab vehicle" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Core Extraction</span>
+                            <span class="gallery-card-subtitle">Field Drilling Operations</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 4">
-                        <img src="images/gallery/mobile-lab/mobile-lab4.jpg" alt="On-site field inspection and Mobile Laboratory operations" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Bitumen Field Testing — On-Site Highway QA/QC">
+                        <img src="images/gallery/mobile-lab/mobile-lab4.jpg" alt="Technician conducting on-site asphalt and bitumen field testing beside Mobile Lab vehicle" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Bitumen Field Testing</span>
+                            <span class="gallery-card-subtitle">On-Site Highway QA/QC</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 5">
-                        <img src="images/gallery/mobile-lab/mobile-lab5.jpg" alt="Mobile Laboratory highway field testing assignment" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Pavement Evaluation — Bituminous Layer Inspection">
+                        <img src="images/gallery/mobile-lab/mobile-lab5.jpg" alt="Civil-Tech engineers checking freshly laid bituminous pavement thickness and temperature" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Pavement Evaluation</span>
+                            <span class="gallery-card-subtitle">Bituminous Layer Inspection</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 6">
-                        <img src="images/gallery/mobile-lab/mobile-lab6.jpg" alt="Mobile Laboratory field density and material verification" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Field Density Test — Compaction Verification">
+                        <img src="images/gallery/mobile-lab/mobile-lab6.jpg" alt="Field compaction and core cutter density testing along road corridor" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Field Density Test</span>
+                            <span class="gallery-card-subtitle">Compaction Verification</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 7">
-                        <img src="images/gallery/mobile-lab/mobile-lab7.jpg" alt="Mobile Laboratory equipment calibration and field sampling" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Site Inspection Team — Mobile QA/QC Operations">
+                        <img src="images/gallery/mobile-lab/Construction-Crew.png" alt="Mobile Lab engineering team coordinating on-site quality assurance checks" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Site Inspection Team</span>
+                            <span class="gallery-card-subtitle">Mobile QA/QC Operations</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 8">
-                        <img src="images/gallery/mobile-lab/mobile-lab8.jpg" alt="Mobile Laboratory team conducting on-site testing checks" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview On-Site Weighing — Field Sample Analysis">
+                        <img src="images/gallery/mobile-lab/Field-Soil-Testing.png" alt="On-site weighing scale measuring soil core specimen on Mobile Lab tailgate" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">On-Site Weighing</span>
+                            <span class="gallery-card-subtitle">Field Sample Analysis</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 9">
-                        <img src="images/gallery/mobile-lab/mobile-lab9.jpg" alt="Civil-Tech Mobile Laboratory interior apparatus view" loading="lazy">
-                    </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mobile Lab image 10">
-                        <img src="images/gallery/mobile-lab/road-mesermenting.jpg" alt="Road corridor field measurement and pavement quality testing" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Road Corridor Measurement — Field Survey & Verification">
+                        <img src="images/gallery/mobile-lab/road-mesermenting.jpg" alt="Civil-Tech engineers measuring road alignment with distance measuring wheel" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Road Corridor Measurement</span>
+                            <span class="gallery-card-subtitle">Field Survey &amp; Verification</span>
+                        </span>
                     </button>
                 </div>
             </div>
@@ -109,37 +379,152 @@
                     </p>
                 </header>
 
-                <div class="gallery-photo-grid reveal" id="lab-test-gallery" data-gallery-grid="Lab Test">
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 1">
-                        <img src="images/gallery/testing/beem-testing.jpg" alt="Flexural and beam testing inside the Civil-Tech laboratory" loading="lazy">
+                <div class="gallery-grid-3x3 reveal" id="lab-test-gallery" data-gallery-grid="Lab Test">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Cement Consistency — Vicat Apparatus Evaluation">
+                        <img src="images/gallery/testing/maretial-testing2.jpg" alt="Technician conducting standard cement consistency test with Vicat apparatus" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Cement Consistency</span>
+                            <span class="gallery-card-subtitle">Vicat Apparatus Evaluation</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 2">
-                        <img src="images/gallery/testing/maretial-testing2.jpg" alt="Engineers performing material quality testing in laboratory" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Compression Testing — Digital Compression Machine">
+                        <img src="images/gallery/testing/material-testing.jpg" alt="Technician operating Digital Compressive Testing Machine on concrete cube sample" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Compression Testing</span>
+                            <span class="gallery-card-subtitle">Digital Compression Machine</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 3">
-                        <img src="images/gallery/testing/material-testing.jpg" alt="Civil-Tech laboratory material sample preparation and analysis" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Concrete Cube Specimens — Mould & Sample Preparation">
+                        <img src="images/gallery/testing/material-testing3.jpg" alt="Prepared concrete cube specimen moulds and masonry blocks in laboratory" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Concrete Cube Specimens</span>
+                            <span class="gallery-card-subtitle">Mould &amp; Sample Preparation</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 4">
-                        <img src="images/gallery/testing/material-testing3.jpg" alt="Construction material laboratory test setup and evaluation" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Mortar Mixing Bench — Physical Conformity Testing">
+                        <img src="images/gallery/testing/material-testing4.jpg" alt="Laboratory staff preparing standard cement mortar specimen on mixing plate" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Mortar Mixing Bench</span>
+                            <span class="gallery-card-subtitle">Physical Conformity Testing</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 5">
-                        <img src="images/gallery/testing/material-testing4.jpg" alt="Laboratory compressive and physical conformity testing" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Bitumen Ductility Test — Highway Material Evaluation">
+                        <img src="images/gallery/testing/material-testing5.jpg" alt="Technician conducting bitumen ductility evaluation in controlled water machine" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Bitumen Ductility Test</span>
+                            <span class="gallery-card-subtitle">Highway Material Evaluation</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 6">
-                        <img src="images/gallery/testing/material-testing5.jpg" alt="Technical staff conducting standardized laboratory tests" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Humidity Conditioning — Controlled Curing Chamber">
+                        <img src="images/gallery/testing/material-testing6.jpg" alt="Technician setting temperature and humidity parameters on curing chamber" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Humidity Conditioning</span>
+                            <span class="gallery-card-subtitle">Controlled Curing Chamber</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 7">
-                        <img src="images/gallery/testing/material-testing6.jpg" alt="Calibrated laboratory equipment during material inspection" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Water Bath Conditioning — Temperature Control Testing">
+                        <img src="images/gallery/testing/material-testing7.jpg" alt="Controlled temperature water bath conditioning for bituminous and cement samples" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Water Bath Conditioning</span>
+                            <span class="gallery-card-subtitle">Temperature Control Testing</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 8">
-                        <img src="images/gallery/testing/material-testing7.jpg" alt="Laboratory testing of aggregate and concrete specimens" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Aggregate Bulk Density — Gradation & Unit Weight">
+                        <img src="images/gallery/testing/material-testing8.jpg" alt="Technicians determining aggregate bulk density and unit weight in laboratory" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Aggregate Bulk Density</span>
+                            <span class="gallery-card-subtitle">Gradation &amp; Unit Weight</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 9">
-                        <img src="images/gallery/testing/material-testing8.jpg" alt="Precision measurement and sample analysis in testing room" loading="lazy">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Aggregate Flakiness Index — IS Sieve & Shape Verification">
+                        <img src="images/gallery/testing/material-testing9.jpg" alt="Laboratory staff performing aggregate flakiness and elongation gauge testing" loading="lazy">
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-title">Aggregate Flakiness Index</span>
+                            <span class="gallery-card-subtitle">IS Sieve &amp; Shape Verification</span>
+                        </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Lab Test image 10">
-                        <img src="images/gallery/testing/material-testing9.jpg" alt="Civil-Tech laboratory testing apparatus and sample station" loading="lazy">
-                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS & ACCREDITATIONS SECTION -->
+        <section class="section section-white cert-section" id="certifications" aria-labelledby="certifications-heading">
+            <div class="container">
+                <header class="section-header centered reveal">
+                    <p class="section-eyebrow">Accreditations &amp; Standards</p>
+                    <h2 id="certifications-heading" class="section-title">Certifications &amp; Accreditations</h2>
+                    <p class="section-intro">
+                        Recognised laboratory accreditations, quality management certifications, and institutional registrations supporting Civil-Tech's engineering testing and consultancy services.
+                    </p>
+                </header>
+
+                <div class="cert-grid">
+                    <article class="cert-card reveal">
+                        <div class="cert-logo-box">
+                            <img src="images/gallery/certificate-logos/NABL_LOGO.png" alt="NABL Accredited Laboratory logo">
+                        </div>
+                        <div class="cert-body">
+                            <h3 class="cert-title">NABL Accredited Laboratory</h3>
+                            <p class="cert-desc">Materials Testing Laboratory accredited in accordance with ISO/IEC 17025.</p>
+                            <a href="images/gallery/certificate-logos/NABL.jpg" target="_blank" rel="noopener noreferrer" class="cert-view-link" aria-label="View NABL Certificate in a new browser tab">
+                                View Certificate <span aria-hidden="true">&rarr;</span></a>
+                        </div>
+                    </article>
+
+                    <!-- <article class="cert-card reveal">
+                        <div class="cert-logo-box">
+                            <img src="images/gallery/certificate-logos/iso.png" alt="ISO 9001:2015 Certified logo">
+                        </div>
+                        <div class="cert-body">
+                            <h3 class="cert-title">ISO 9001:2015 Certified</h3>
+                            <p class="cert-desc">Quality Management System for Engineering Consultancy, QA/QC &amp; Materials Testing.</p>
+<a href="images/gallery/certificate-logos/NABL.jpg" target="_blank" rel="noopener noreferrer" class="cert-view-link" aria-label="View NABL Certificate in a new browser tab">
+                                View Certificate <span aria-hidden="true">&rarr;</span></a>                        </div>
+                    </article> -->
+
+                    <!-- <article class="cert-card reveal">
+                        <div class="cert-logo-box">
+                            <img src="images/gallery/certificate-logos/msme-logo.png" alt="MSME Registered Enterprise logo">
+                        </div>
+                        <div class="cert-body">
+                            <h3 class="cert-title">MSME Registered Enterprise</h3>
+                            <p class="cert-desc">Udyam-Registered Micro, Small &amp; Medium Enterprise in engineering consultancy and testing.</p>
+                            <a href="images/gallery/certificate-logos/msme1.jpg" target="_blank" rel="noopener noreferrer" class="cert-view-link" aria-label="View NABL Certificate in a new browser tab">
+                                View Certificate <span aria-hidden="true">&rarr;</span></a>                        </div>
+                    </article> -->
+
+                    <!-- <article class="cert-card reveal">
+                        <div class="cert-logo-box">
+                            <img src="images/gallery/certificate-logos/karmnatakagov-logo.png" alt="Government of Karnataka logo">
+                        </div>
+                        <div class="cert-body">
+                            <h3 class="cert-title">Government of Karnataka</h3>
+                            <p class="cert-desc">Government-Registered Organization supporting state and institutional infrastructure works.</p>
+                            <a href="images/gallery/certificate-logos/kagov.jpg" target="_blank" rel="noopener noreferrer" class="cert-view-link" aria-label="View NABL Certificate in a new browser tab">
+                                View Certificate <span aria-hidden="true">&rarr;</span></a>                        </div>
+                    </article> -->
+
+                   <article class="cert-card reveal">
+                        <div class="cert-logo-box">
+                            <img src="images/gallery/certificate-logos/iaf-logo.png" alt="IAF International Accreditation Forum logo">
+                        </div>
+                        <div class="cert-body">
+                            <h3 class="cert-title">IAF Recognised Accreditation</h3>
+                            <p class="cert-desc">International Accreditation Forum alignment supporting certified quality management standards.</p>
+                            <a href="images/gallery/certificate-logos/uaf & iaf.jpg" target="_blank" rel="noopener noreferrer" class="cert-view-link" aria-label="View NABL Certificate in a new browser tab">
+                                View Certificate <span aria-hidden="true">&rarr;</span></a>                         </div>
+                    </article>
+
+                    <!-- <article class="cert-card reveal">
+                        <div class="cert-logo-box">
+                            <img src="images/gallery/certificate-logos/uaf-logo.png" alt="UAF United Accreditation Foundation logo">
+                        </div>
+                        <div class="cert-body">
+                            <h3 class="cert-title">UAF Accredited Certification</h3>
+                            <p class="cert-desc">United Accreditation Foundation recognition aligned with quality management certification.</p>
+                            <span class="cert-view-link" data-cert-pending="true" aria-label="View Certificate (to be linked)">View Certificate <span aria-hidden="true">&rarr;</span></span>
+                        </div>
+                    </article>  -->
                 </div>
             </div>
         </section>
@@ -156,63 +541,10 @@
                 </header> -->
 
                 <!-- Visual Sector Showcase -->
-                <!-- <div class="sector-gallery reveal">
-                    <figure class="sector-visual-card">
-                        <img
-                            src="images/sectors/roads-highways.jpg"
-                            alt="Engineers conducting pavement and highway quality testing on a newly laid road corridor"
-                            width="1376"
-                            height="768"
-                            loading="lazy"
-                        >
-                        <figcaption>
-                            <span class="sector-tag">Roads &amp; Highways</span>
-                            <strong>Pavement &amp; Sub-Grade Testing</strong>
-                        </figcaption>
-                    </figure>
-                    <figure class="sector-visual-card">
-                        <img
-                            src="images/sectors/bridges-ndt.jpg"
-                            alt="Engineer performing ultrasonic non-destructive concrete testing on a bridge parapet"
-                            width="1376"
-                            height="768"
-                            loading="lazy"
-                        >
-                        <figcaption>
-                            <span class="sector-tag">Bridges &amp; Flyovers</span>
-                            <strong>Hardened Concrete NDT Assessment</strong>
-                        </figcaption>
-                    </figure>
-                    <figure class="sector-visual-card">
-                        <img
-                            src="images/sectors/buildings-steel.jpg"
-                            alt="Structural engineer inspecting steel connections on a multi-storey building frame"
-                            width="1376"
-                            height="768"
-                            loading="lazy"
-                        >
-                        <figcaption>
-                            <span class="sector-tag">Buildings &amp; Structures</span>
-                            <strong>Third-Party Site Inspection</strong>
-                        </figcaption>
-                    </figure>
-                    <figure class="sector-visual-card">
-                        <img
-                            src="images/sectors/structural-design.jpg"
-                            alt="Structural engineering blueprints and 3D CAD steel truss details prepared for proof checking"
-                            width="1376"
-                            height="768"
-                            loading="lazy"
-                        >
-                        <figcaption>
-                            <span class="sector-tag">Technical Review</span>
-                            <strong>Design &amp; Drawing Proof Checking</strong>
-                        </figcaption>
-                    </figure>
-                </div> -->
+                
 
                 <!-- Structured Verified Sectors Grid -->
-                <!-- <div class="sectors-grid">
+                <div class="sectors-grid">
                     <article class="sector-card reveal">
                         <div class="sector-card-header">
                             <span class="sector-marker" aria-hidden="true"></span>
@@ -260,7 +592,7 @@
                         </div>
                         <p>Project management consultancy and third-party oversight supporting Karnataka public-sector corporations and private developers.</p>
                     </article>
-                </div> -->
+                </div>
 
                 <!-- Verified Institutional Associations -->
                 <div class="associations-strip reveal" aria-label="Government and Institutional Organizations Served">
