@@ -202,18 +202,33 @@ textarea {
     margin-top: 16px;
 }
 
-.quote {
-    margin: 28px auto 0;
-    max-width: 78ch;
+/* .quote {
+    margin: 25px auto 0;
+    max-width: 60ch;
     color: red;
     line-height: 1.7;
-    text-align: center;
+    text-align: start;
     font-family: 'Lucida Sans',
                  'Lucida Sans Regular', 
                  'Lucida Grande', 
                  'Lucida Sans Unicode', 
                  Geneva, Verdana, sans-serif;
     font-weight: 900;
+} */
+
+.quote {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 96vw;
+    margin: 25px 0 0;
+    color: red;
+    line-height: 1.7;
+    white-space: nowrap;
+    font-size: clamp(0.72rem, 1.5vw, 1.15rem);
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-weight: 850;
 }
 
 /* Buttons (HDFC 8px rounded buttons) */
