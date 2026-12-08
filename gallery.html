@@ -83,26 +83,77 @@
             color: var(--gal-text);
         }
 
-        #main-content .associations-strip {
-            background: var(--gal-bg-cream);
-            border: 1px solid rgba(245, 160, 68, 0.45);
-            margin-bottom: 48px;
-        }
-
-        #main-content .associations-label {
-            color: var(--gal-accent-deep);
-        }
-
-        #main-content .associations-tags span {
+        /* Government & Institutional Organizations Served Showcase Section */
+        #main-content .gov-clients-section {
+            margin-top: 48px;
             background-color: var(--gal-bg-white);
-            border: 1px solid rgba(245, 160, 68, 0.45);
-            color: var(--gal-text);
-            transition: border-color var(--transition-base), color var(--transition-base), background-color var(--transition-base);
+            border-top: 1px solid var(--gal-border);
         }
 
-        #main-content .associations-tags span:hover {
-            border-color: var(--gal-accent-deep);
-            color: var(--gal-accent-deep);
+        .gov-org-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 24px;
+            max-width: 1040px;
+            margin-inline: auto;
+        }
+
+        .gov-org-card {
+            flex: 0 0 calc((100% - 72px) / 4);
+            max-width: calc((100% - 72px) / 4);
+            min-height: 112px;
+            background-color: var(--gal-bg-white);
+            border: 1px solid var(--gal-border);
+            border-bottom: 3px solid var(--gal-accent);
+            border-radius: 12px;
+            padding: 24px 18px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: transform var(--transition-base),
+                        box-shadow var(--transition-base),
+                        border-bottom-color var(--transition-base);
+        }
+
+        .gov-org-card:hover {
+            transform: translateY(-3px);
+            border-bottom-color: var(--gal-accent-deep);
+            box-shadow: 0 12px 28px rgba(232, 117, 36, 0.16);
+        }
+
+        .gov-org-title {
+            margin: 0;
+            font-family: var(--font-heading);
+            font-size: 1.08rem;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--gal-heading);
+        }
+
+        .gov-org-subtitle {
+            margin: 6px 0 0;
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--gal-text);
+        }
+
+        @media (max-width: 1024px) {
+            .gov-org-card {
+                flex: 0 0 calc((100% - 24px) / 2);
+                max-width: calc((100% - 24px) / 2);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gov-org-card {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
         }
 
         #main-content :focus-visible {
@@ -743,25 +794,77 @@
                         <p>Project management consultancy and third-party oversight supporting Karnataka public-sector corporations and private developers.</p>
                     </article>
                 </div>
+            </div>
+        </section>
 
-                <!-- Verified Institutional Associations -->
-                <div class="associations-strip reveal" aria-label="Government and Institutional Organizations Served">
-                    <div class="associations-label">Government &amp; Institutional Organizations Served</div>
-                    <div class="associations-tags" style="align-items: center ,margin-left 30px;">
-                        <span style="font-size: 15px;">BNCC</span>
-                        <span style="font-size: 15px;">BWCC</span>
-                        <span style="font-size: 15px;">BECC</span>
-                        <span style="font-size: 15px;">BSCC</span>
-                        <span style="font-size: 15px;">KRIDL</span>
-                        <span style="font-size: 15px;">KREIS</span>
-                        <span style="font-size: 15px;">KHSDP</span>
-                        <span style="font-size: 15px;">PRED</span>
-                        <span style="font-size: 15px;">KIADB</span>
-                        <span style="font-size: 15px;">BWSSB</span>
-                        <span style="font-size: 15px;">BDA</span>
-                        <span style="font-size: 15px;">Nirmithi Kendra</span>
-                        <span style="font-size: 15px;">KHB</span>
-                    </div>
+        <!-- SECTION 2B: GOVERNMENT & INSTITUTIONAL ORGANIZATIONS SERVED -->
+        <section class="section section-white gov-clients-section" id="government-organizations" aria-labelledby="gov-org-heading">
+            <div class="container">
+                <header class="section-header centered reveal">
+                    <p class="section-eyebrow">Public Sector &amp; Institutional Clients</p>
+                    <h2 id="gov-org-heading" class="section-title">Government &amp; Institutional Organizations Served</h2>
+                </header>
+
+                <div class="gov-org-grid reveal" role="list" aria-label="Government and Institutional Organizations Served">
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">BNCC</h3>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">BWCC</h3>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">BECC</h3>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">BSCC</h3>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">KRIDL</h3>
+                        <p class="gov-org-subtitle">Karnataka Rural Infrastructure Development Limited</p>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">KREIS</h3>
+                        <p class="gov-org-subtitle">Karnataka Residential Educational Institutions Society</p>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">KHSDP</h3>
+                        <p class="gov-org-subtitle">Karnataka Health System Development Project</p>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">PRED</h3>
+                        <p class="gov-org-subtitle">Panchayat Raj Engineering Department</p>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">KIADB</h3>
+                        <p class="gov-org-subtitle">Karnataka Industrial Areas Development Board</p>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">BWSSB</h3>
+                        <p class="gov-org-subtitle">Bangalore Water Supply and Sewerage Board</p>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">BDA</h3>
+                        <p class="gov-org-subtitle">Bangalore Development Authority</p>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">Nirmithi Kendra</h3>
+                    </article>
+
+                    <article class="gov-org-card" role="listitem">
+                        <h3 class="gov-org-title">KHB</h3>
+                        <p class="gov-org-subtitle">Karnataka Housing Board</p>
+                    </article>
                 </div>
             </div>
         </section>
