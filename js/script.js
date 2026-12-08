@@ -99,14 +99,14 @@
                                 <rect x="6" y="2" width="12" height="20" rx="2"/>
                                 <path d="M12 18h.01"/>
                             </svg>
-                            <span><a href="tel:+919448668728">+91 94486 68728</a> / <a href="tel:+919342839190">+91 93428 39190</a></span>
+                            <span><a href="tel:+919448668728">+91 94486 68728</a> / <a href="tel:+91960814488">+91 960814488</a></span>
                         </div>
                         <div class="contact-row">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <rect x="2" y="4" width="20" height="16" rx="2"/>
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                             </svg>
-                            <span><a href="mailto:vishwanath.ia@civiltechconsultants.com">vishwanath.ia@civiltechconsultants.com</a></span>
+                            <span><a href="mailto:info@civiltechconsultants.com">info@civiltechconsultants.com</a></span>
                         </div>
                     </div>
                 </div>
@@ -213,7 +213,7 @@
 
         let markup = '';
         try {
-            const response = await fetch(config.url);
+            const response = await fetch(config.url, { cache: 'no-store' });
             if (!response.ok) {
                 throw new Error(`HTTP ${response.status} loading ${config.url}`);
             }
