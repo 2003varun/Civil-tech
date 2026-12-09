@@ -207,6 +207,7 @@
             --marquee-card-w: clamp(270px, 26vw, 430px);
             --marquee-card-h: clamp(250px, 23.5vw, 390px);
             --marquee-duration: 78s;
+            --marquee-shift: -50%;
             position: relative;
             width: 100%;
             overflow: hidden;
@@ -216,6 +217,15 @@
 
         #soil-test-gallery {
             --marquee-duration: 86s;
+        }
+
+        #lab-photos-gallery {
+            --marquee-duration: 35s;
+            --marquee-shift: -25%;
+        }
+
+        #lab-photos-gallery .gallery-card-subtitle {
+            display: none;
         }
 
         .gallery-marquee-track {
@@ -249,7 +259,7 @@
                 transform: translate3d(0, 0, 0);
             }
             100% {
-                transform: translate3d(-50%, 0, 0);
+                transform: translate3d(var(--marquee-shift, -50%), 0, 0);
             }
         }
 
@@ -409,6 +419,12 @@
         #soil-test-gallery .gallery-photo-card:nth-child(8) img { object-position: center 40%; }
         #soil-test-gallery .gallery-photo-card:nth-child(9) img { object-position: center 30%; }
         #soil-test-gallery .gallery-photo-card:nth-child(10) img { object-position: center 28%; }
+
+        /* Component 4: Lab Photos tailored focal positioning (4 Cards) */
+        #lab-photos-gallery .gallery-photo-card:nth-child(1) img { object-position: center 48%; }
+        #lab-photos-gallery .gallery-photo-card:nth-child(2) img { object-position: center 45%; }
+        #lab-photos-gallery .gallery-photo-card:nth-child(3) img { object-position: center 48%; }
+        #lab-photos-gallery .gallery-photo-card:nth-child(4) img { object-position: center 42%; }
 
         /* 3. Certifications & Accreditations (2x3 Desktop Grid, Equal Cards) */
         .cert-grid {
@@ -860,6 +876,7 @@
                     <button type="button" class="gallery-filter-btn" data-gallery-filter="mobile-lab" aria-pressed="false">Mobile Lab</button>
                     <button type="button" class="gallery-filter-btn" data-gallery-filter="lab-test" aria-pressed="false">Lab Test</button>
                     <button type="button" class="gallery-filter-btn" data-gallery-filter="soil-test" aria-pressed="false">Soil Test</button>
+                    <button type="button" class="gallery-filter-btn" data-gallery-filter="lab-photos" aria-pressed="false">Lab Photos</button>
                 </div>
             </div>
         </section>
@@ -1316,6 +1333,82 @@
             </div>
         </section>
 
+        <!-- COMPONENT 4: LAB PHOTOS -->
+        <section class="section section-soft gallery-category-section" id="gallery-lab-photos" data-gallery-category="lab-photos" aria-labelledby="lab-photos-heading">
+            <div class="container">
+                <header class="section-header centered reveal">
+                    <p class="section-eyebrow">Testing Facility Views</p>
+                    <h2 id="lab-photos-heading" class="section-title">Lab Photos</h2>
+                    <p class="section-intro">
+                        Inside views of our calibrated cement, aggregate, and highway material testing bays and Basaveshwaranagar laboratory facility.
+                    </p>
+                </header>
+
+                <div class="gallery-portfolio-grid reveal" id="lab-photos-gallery">
+                    <div class="gallery-marquee-track" data-marquee-repeats="3">
+                        <div class="gallery-marquee-group" data-gallery-grid="Lab Photos">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Cement Testing Room — Mortar Mixing, Sieving &amp; Digital Balances">
+                        <span class="gallery-card-media">
+                            <img src="images/gallery/lab/lab1.jpg" alt="Interior view of Civil-Tech Cement Testing Room with weighing balances and arched doorway" loading="eager" decoding="async">
+                        </span>
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-text">
+                                <span class="gallery-card-title">Cement Testing Room</span>
+                                <span class="gallery-card-subtitle">Mortar Mixing, Sieving &amp; Digital Balances</span>
+                            </span>
+                            <span class="gallery-card-expand" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            </span>
+                        </span>
+                    </button>
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Bitumen &amp; Highway Lab — Ductility Machine, Water Bath &amp; Cold Storage">
+                        <span class="gallery-card-media">
+                            <img src="images/gallery/lab/lab2.jpg" alt="Bitumen and highway materials laboratory bench with ductility test machine and water bath" loading="eager" decoding="async">
+                        </span>
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-text">
+                                <span class="gallery-card-title">Bitumen &amp; Highway Lab</span>
+                                <span class="gallery-card-subtitle">Ductility Machine, Water Bath &amp; Cold Storage</span>
+                            </span>
+                            <span class="gallery-card-expand" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            </span>
+                        </span>
+                    </button>
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Aggregate &amp; Curing Bay — IS Sieve Sets, Curing Tank &amp; Weighing Scale">
+                        <span class="gallery-card-media">
+                            <img src="images/gallery/lab/lab3.jpg" alt="Aggregate testing bay featuring stacked IS sieves, curing tank, and digital scale" loading="eager" decoding="async">
+                        </span>
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-text">
+                                <span class="gallery-card-title">Aggregate &amp; Curing Bay</span>
+                                <span class="gallery-card-subtitle">IS Sieve Sets, Curing Tank &amp; Weighing Scale</span>
+                            </span>
+                            <span class="gallery-card-expand" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            </span>
+                        </span>
+                    </button>
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Basaveshwaranagar Laboratory — NABL-Accredited Materials Testing Facility Entrance">
+                        <span class="gallery-card-media">
+                            <img src="images/gallery/lab/lab4.jpg" alt="Front entrance of Civil-Tech Consultants and Engineers Materials Testing Laboratory in Basaveshwaranagar" loading="eager" decoding="async">
+                        </span>
+                        <span class="gallery-card-caption">
+                            <span class="gallery-card-text">
+                                <span class="gallery-card-title">Basaveshwaranagar Laboratory</span>
+                                <span class="gallery-card-subtitle">NABL-Accredited Materials Testing Facility Entrance</span>
+                            </span>
+                            <span class="gallery-card-expand" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                            </span>
+                        </span>
+                    </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CERTIFICATIONS & ACCREDITATIONS SECTION (6 Cards, 2x3 Desktop Grid) -->
         <section class="section section-cream cert-section" id="certifications" aria-labelledby="certifications-heading">
             <div class="container">
@@ -1629,21 +1722,25 @@
                 if (!primaryGroup) return;
 
                 const originalCards = Array.from(primaryGroup.querySelectorAll('.gallery-photo-card'));
-                const cloneGroup = primaryGroup.cloneNode(true);
-                cloneGroup.removeAttribute('data-gallery-grid');
-                cloneGroup.setAttribute('aria-hidden', 'true');
+                const repeatCount = Math.max(1, parseInt(track.getAttribute('data-marquee-repeats') || '1', 10));
 
-                const cloneCards = Array.from(cloneGroup.querySelectorAll('.gallery-photo-card'));
-                cloneCards.forEach((card, index) => {
-                    card.setAttribute('tabindex', '-1');
-                    card.addEventListener('click', () => {
-                        if (originalCards[index]) {
-                            originalCards[index].click();
-                        }
+                for (let r = 0; r < repeatCount; r++) {
+                    const cloneGroup = primaryGroup.cloneNode(true);
+                    cloneGroup.removeAttribute('data-gallery-grid');
+                    cloneGroup.setAttribute('aria-hidden', 'true');
+
+                    const cloneCards = Array.from(cloneGroup.querySelectorAll('.gallery-photo-card'));
+                    cloneCards.forEach((card, index) => {
+                        card.setAttribute('tabindex', '-1');
+                        card.addEventListener('click', () => {
+                            if (originalCards[index]) {
+                                originalCards[index].click();
+                            }
+                        });
                     });
-                });
 
-                track.appendChild(cloneGroup);
+                    track.appendChild(cloneGroup);
+                }
             });
 
             const filterButtons = Array.from(document.querySelectorAll('[data-gallery-filter]'));
