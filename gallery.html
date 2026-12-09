@@ -380,9 +380,12 @@
         #mobile-lab-gallery .gallery-photo-card:nth-child(9) img { object-position: center 26%; }
 
         /* Component 2: Lab Test tailored focal positioning per slot */
-        #lab-test-gallery .gallery-photo-card:nth-child(1) img { object-position: center 26%; }
-        #lab-test-gallery .gallery-photo-card:nth-child(2) img { object-position: center 72%; }
-        #lab-test-gallery .gallery-photo-card:nth-child(3) img { object-position: center 30%; }
+        #lab-test-gallery .gallery-photo-card.lab-test-featured-card img {
+            object-fit: cover;
+        }
+        #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(1) img { object-position: center 40%; }
+        #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(2) img { object-position: center 34%; }
+        #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(3) img { object-position: center 22%; }
         #lab-test-gallery .gallery-photo-card:nth-child(4) img { object-position: center 32%; }
         #lab-test-gallery .gallery-photo-card:nth-child(5) img { object-position: center 50%; }
         #lab-test-gallery .gallery-photo-card:nth-child(6) img { object-position: center 26%; }
@@ -391,17 +394,17 @@
         #lab-test-gallery .gallery-photo-card:nth-child(9) img { object-position: center 44%; }
 
         @media (min-width: 1025px) {
-            #lab-test-gallery .gallery-photo-card:nth-child(1) {
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(1) {
                 grid-column: 1 / span 5;
-                height: 770px;
+                height: 890px;
             }
             #lab-test-gallery .gallery-photo-card:nth-child(9) {
                 height: 770px;
             }
-            #lab-test-gallery .gallery-photo-card:nth-child(2),
-            #lab-test-gallery .gallery-photo-card:nth-child(3) {
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(2),
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(3) {
                 grid-column: 6 / span 7;
-                height: 380px;
+                height: 440px;
             }
             #lab-test-gallery .gallery-photo-card:nth-child(7),
             #lab-test-gallery .gallery-photo-card:nth-child(8) {
@@ -771,6 +774,15 @@
                 height: 390px;
             }
 
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(1) {
+                height: 460px;
+            }
+
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(2),
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(3) {
+                height: 360px;
+            }
+
             #main-content .sectors-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 18px;
@@ -841,6 +853,15 @@
 
             .gallery-portfolio-grid .gallery-photo-card:nth-child(1) {
                 height: 320px;
+            }
+
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(1) {
+                height: 390px;
+            }
+
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(2),
+            #lab-test-gallery .gallery-photo-card.lab-test-featured-card:nth-child(3) {
+                height: 340px;
             }
 
             #main-content .sectors-grid {
@@ -1031,7 +1052,7 @@
                 </header>
 
                 <div class="gallery-portfolio-grid reveal" id="lab-test-gallery" data-gallery-grid="Lab Test">
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Compression Testing — Digital Compression Machine">
+                    <button type="button" class="gallery-photo-card lab-test-featured-card" aria-label="Preview Compression Testing — Digital Compression Machine">
                         <span class="gallery-card-media">
                             <img src="images/gallery/testing/Materialtesting.png" alt="Technician operating Digital Compressive Testing Machine on concrete cube sample" loading="lazy">
                         </span>
@@ -1045,7 +1066,7 @@
                             </span>
                         </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Concrete Cube Specimens — Mould & Sample Preparation">
+                    <button type="button" class="gallery-photo-card lab-test-featured-card" aria-label="Preview Concrete Cube Specimens — Mould & Sample Preparation">
                         <span class="gallery-card-media">
                             <img src="images/gallery/testing/Concrete-block.png" alt="Prepared concrete cube specimen moulds and masonry blocks in laboratory" loading="lazy">
                         </span>
@@ -1059,7 +1080,7 @@
                             </span>
                         </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Mortar Mixing Bench — Physical Conformity Testing">
+                    <button type="button" class="gallery-photo-card lab-test-featured-card" aria-label="Preview Mortar Mixing Bench — Physical Conformity Testing">
                         <span class="gallery-card-media">
                             <img src="images/gallery/testing/humidity.png" alt="Laboratory staff preparing standard cement mortar specimen on mixing plate" loading="lazy">
                         </span>
@@ -1145,7 +1166,7 @@
                     </button>
                     <button type="button" class="gallery-photo-card" aria-label="Preview Aggregate Bulk Density — Gradation & Unit Weight">
                         <span class="gallery-card-media">
-                            <img src="images/gallery/testing/Stone.png" alt="Technicians determining aggregate bulk density and unit weight in laboratory" loading="lazy">
+                            <img src="images/gallery/testing/stone1.png" alt="Technicians determining aggregate bulk density and unit weight in laboratory" loading="lazy">
                         </span>
                         <span class="gallery-card-caption">
                             <span class="gallery-card-text">
@@ -1333,37 +1354,37 @@
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">KRIDL</h3>
-                        <p class="gov-org-subtitle">Karnataka Rural Infrastructure Development Limited</p>
+                        <!-- <p class="gov-org-subtitle">Karnataka Rural Infrastructure Development Limited</p> -->
                     </article>
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">KREIS</h3>
-                        <p class="gov-org-subtitle">Karnataka Residential Educational Institutions Society</p>
+                        <!-- <p class="gov-org-subtitle">Karnataka Residential Educational Institutions Society</p> -->
                     </article>
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">KHSDP</h3>
-                        <p class="gov-org-subtitle">Karnataka Health System Development Project</p>
+                        <!-- <p class="gov-org-subtitle">Karnataka Health System Development Project</p> -->
                     </article>
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">PRED</h3>
-                        <p class="gov-org-subtitle">Panchayat Raj Engineering Department</p>
+                        <!-- <p class="gov-org-subtitle">Panchayat Raj Engineering Department</p> -->
                     </article>
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">KIADB</h3>
-                        <p class="gov-org-subtitle">Karnataka Industrial Areas Development Board</p>
+                        <!-- <p class="gov-org-subtitle">Karnataka Industrial Areas Development Board</p> -->
                     </article>
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">BWSSB</h3>
-                        <p class="gov-org-subtitle">Bangalore Water Supply and Sewerage Board</p>
+                        <!-- <p class="gov-org-subtitle">Bangalore Water Supply and Sewerage Board</p> -->
                     </article>
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">BDA</h3>
-                        <p class="gov-org-subtitle">Bangalore Development Authority</p>
+                        <!-- <p class="gov-org-subtitle">Bangalore Development Authority</p> -->
                     </article>
 
                     <article class="gov-org-card" role="listitem">
@@ -1372,14 +1393,14 @@
 
                     <article class="gov-org-card" role="listitem">
                         <h3 class="gov-org-title">KHB</h3>
-                        <p class="gov-org-subtitle">Karnataka Housing Board</p>
+                        <!-- <p class="gov-org-subtitle">Karnataka Housing Board</p> -->
                     </article>
                 </div>
             </div>
         </section>
 
         <!-- SECTION 3: CALL TO ACTION -->
-        <section class="gallery-cta-band" id="cta" aria-labelledby="cta-heading">
+        <!-- <section class="gallery-cta-band" id="cta" aria-labelledby="cta-heading">
             <div class="container">
                 <div class="gallery-cta-card reveal">
                     <p class="section-eyebrow">Partner With Civil Tech</p>
@@ -1393,7 +1414,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
     </main>
 
     <!-- FOOTER -->

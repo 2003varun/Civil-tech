@@ -354,6 +354,7 @@
         if (!elements.primaryNav || !elements.navToggle) return;
 
         state.mobileNavOpen = Boolean(isOpen);
+        syncMobileNavAccessibility();
         elements.primaryNav.classList.toggle('is-open', state.mobileNavOpen);
         elements.navToggle.setAttribute('aria-expanded', String(state.mobileNavOpen));
         elements.navToggle.setAttribute(
@@ -361,7 +362,6 @@
             state.mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'
         );
 
-        syncMobileNavAccessibility();
         syncOverlayState();
 
         if (!state.mobileNavOpen && restoreFocus) {
@@ -373,6 +373,14 @@
         if (!elements.navToggle || !elements.primaryNav) return;
 
         syncMobileNavAccessibility();
+        window.addEventListener('load', syncMobileNavAccessibility);
+
+        if (typeof ResizeObserver === 'function' && elements.header) {
+            const headerObserver = new ResizeObserver(() => {
+                syncMobileNavAccessibility();
+            });
+            headerObserver.observe(elements.header);
+        }
 
         elements.navToggle.addEventListener('click', () => {
             setMobileNavOpen(!state.mobileNavOpen);

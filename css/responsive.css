@@ -379,13 +379,39 @@
 }
 
 @media (max-width: 400px) {
+    .container {
+        padding-inline: 14px;
+    }
+
     .brand-logo {
-        height: 48px;
+        height: 46px;
+    }
+
+    .contact-panel-shell {
+        padding: 18px 12px;
+        border-radius: 14px;
+    }
+
+    .contact-form-card {
+        padding: 18px 14px;
+    }
+
+    .footer-address-card {
+        padding: 16px 14px;
     }
 
     .footer-address,
     .footer-contact-details {
         font-size: 0.82rem;
+    }
+
+    .associations-tags {
+        gap: 8px;
+    }
+
+    .associations-tags span {
+        font-size: 0.74rem;
+        padding: 5px 11px;
     }
 
     .credential-item {
