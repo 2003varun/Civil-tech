@@ -341,7 +341,7 @@
         .gallery-card-text {
             display: flex;
             flex-direction: column;
-            gap: 0;
+            gap: 2px;
             min-width: 0;
         }
 
@@ -353,7 +353,13 @@
             color: #FFFFFF;
         }
 
-        .gallery-card-subtitle,
+        .gallery-card-subtitle {
+            font-size: clamp(0.73rem, 0.72vw, 0.84rem);
+            font-weight: 500;
+            line-height: 1.28;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
         .gallery-card-expand {
             display: none;
         }
@@ -1046,13 +1052,13 @@
                             </span>
                         </span>
                     </button>
-                    <button type="button" class="gallery-photo-card lab-test-featured-card" aria-label="Preview Mortar Mixing Bench — Physical Conformity Testing">
+                    <button type="button" class="gallery-photo-card lab-test-featured-card" aria-label="Preview Humidity Chamber Operation — Physical Conformity Testing">
                         <span class="gallery-card-media">
-                            <img src="images/gallery/testing/humidity.png" alt="Laboratory staff preparing standard cement mortar specimen on mixing plate" loading="eager" decoding="async">
+                            <img src="images/gallery/testing/humidity.png" alt="Technician setting temperature and humidity parameters on curing chamber " loading="eager" decoding="async">
                         </span>
                         <span class="gallery-card-caption">
                             <span class="gallery-card-text">
-                                <span class="gallery-card-title">Mortar Mixing Bench</span>
+                                <span class="gallery-card-title">Humidity Chamber Operation</span>
                                 <span class="gallery-card-subtitle">Physical Conformity Testing</span>
                             </span>
                             <span class="gallery-card-expand" aria-hidden="true">
@@ -1088,9 +1094,9 @@
                             </span>
                         </span>
                     </button>
-                    <button type="button" class="gallery-photo-card" aria-label="Preview Humidity Conditioning — Controlled Curing Chamber">
+                    <button type="button" class="gallery-photo-card" aria-label="Preview Mortar Mixing Bench — Physical Conformity Testing">
                         <span class="gallery-card-media">
-                            <img src="images/gallery/testing/Cement-Mixing.png" alt="Technician setting temperature and humidity parameters on curing chamber" loading="eager" decoding="async">
+                            <img src="images/gallery/testing/Cement-Mixing.png" alt="Laboratory staff preparing standard cement mortar specimen on mixing plate" loading="eager" decoding="async">
                         </span>
                         <span class="gallery-card-caption">
                             <span class="gallery-card-text">

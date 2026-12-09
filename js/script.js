@@ -805,7 +805,7 @@
             if (!current || !imgEl) return;
             imgEl.src = current.src;
             imgEl.alt = current.alt;
-            if (captionEl) captionEl.textContent = current.alt;
+            if (captionEl) captionEl.textContent = current.caption || current.alt;
             if (titleEl) titleEl.textContent = activeCategory;
             if (counterEl) counterEl.textContent = `${activeIndex + 1} / ${activeItems.length}`;
         }
@@ -858,7 +858,15 @@
             const items = cards
                 .map((card) => {
                     const thumb = card.querySelector('img');
-                    return thumb ? { src: thumb.getAttribute('src') || '', alt: thumb.getAttribute('alt') || category } : null;
+                    if (!thumb) return null;
+                    const cardTitle = card.querySelector('.gallery-card-title')?.textContent.trim() || '';
+                    const cardSubtitle = card.querySelector('.gallery-card-subtitle')?.textContent.trim() || '';
+                    const combinedCaption = [cardTitle, cardSubtitle].filter(Boolean).join(' — ');
+                    return {
+                        src: thumb.getAttribute('src') || '',
+                        alt: thumb.getAttribute('alt') || category,
+                        caption: combinedCaption || thumb.getAttribute('alt') || category
+                    };
                 })
                 .filter(Boolean);
 
