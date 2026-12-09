@@ -31,6 +31,10 @@
         padding-block: 64px;
     }
 
+    .utility-badges {
+        font-size: 0.72rem;
+    }
+
     .nav-list {
         gap: 18px;
     }
@@ -107,11 +111,15 @@
 
 @media (max-width: 940px) {
     .header-inner {
-        gap: 16px;
+        gap: 14px;
     }
 
     .brand-logo {
         height: 60px;
+    }
+
+    .utility-badges {
+        font-size: 0.69rem;
     }
 
     .header-nav-row {

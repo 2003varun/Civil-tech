@@ -43,7 +43,7 @@
                                 <li><a href="services.html" class="nav-link" data-nav-page="services.html">Services</a></li>
                                 <li><a href="laboratory.html" class="nav-link" data-nav-page="laboratory.html">Laboratory</a></li>
                                 <li><a href="gallery.html" class="nav-link" data-nav-page="gallery.html">Gallery</a></li>
-                                <li><a href="contact.html#footer-contact" class="nav-link" data-nav-page="contact.html">Location</a></li>
+                                <li><a href="contact.html#footer-location" class="nav-link" data-nav-page="contact.html">Location</a></li>
                             </ul>
                             <div class="nav-mobile-cta">
                                 <a href="contact.html" class="btn btn-primary btn-block" data-close-nav>Get in Touch</a>
@@ -99,23 +99,30 @@
                                 <rect x="6" y="2" width="12" height="20" rx="2"/>
                                 <path d="M12 18h.01"/>
                             </svg>
-                            <span><a href="tel:+919448668728">+91 94486 68728</a> / <a href="tel:+91960814488">+91 960814488</a></span>
+                            <span><a href="tel:+919342839190">+91 9342839190</a> / <a href="tel:+91960814488">+91 960814488</a></span>
                         </div>
                         <div class="contact-row">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="2" y="4" width="20" height="16" rx="2"/>
                                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                             </svg>
                             <span><a href="mailto:info@civiltechconsultants.com">info@civiltechconsultants.com</a></span>
                         </div>
+                        <div class="contact-row">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                            <span><a href="mailto:vishwanath.ia@civiltechconsultants.com">vishwanath.ia@civiltechconsultants.com</a></span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="footer-col footer-addresses-col">
+                <div class="footer-col footer-addresses-col" id="footer-location">
                     <address class="footer-address-cards">
                         <a
                             class="footer-address-card"
-                            href="https://www.google.com/maps/place/12%C2%B059'40.5%22N+77%C2%B032'03.2%22E/@12.994566,77.5342575,939a,50.5y,251.15h,91.72t/data=!3m7!1e1!3m5!1sABBF9_1eF8CGl3QH_F2-LA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.7153190309277875%26panoid%3DABBF9_1eF8CGl3QH_F2-LA%26yaw%3D251.15273066185358!7i13312!8i6656!4m4!3m3!8m2!3d12.9945773!4d77.5342083?hl=en&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
+                            href="https://www.google.com/maps/place/Civil-Tech+Consultants+%26+Engineers/@12.9804348,77.5106129,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae3d91bae7d441:0xc2543ee944e60295!8m2!3d12.9804296!4d77.5131878!16s%2Fg%2F11bwl3r9nk?entry=ttu&amp;g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Get Google Maps directions to Civil-Tech Office in Nagarbhavi, Bangalore (opens in a new tab)"
@@ -136,7 +143,7 @@
 
                         <a
                             class="footer-address-card"
-                            href="https://www.google.com/maps/search/?api=1&amp;query=%2323%2F14%2C%207th%20Cross%2C%203rd%20Stage%2C%204th%20Block%2C%20Shakthinganapathi%20Nagara%2C%20Basaveshwaranagar%2C%20Bengaluru%20%E2%80%93%20560%20079%2C%20Karnataka%2C%20India"
+                            href="https://www.google.com/maps/place/12%C2%B059'40.5%22N+77%C2%B032'03.2%22E/@12.994566,77.5342575,939a,50.5y,251.15h,91.72t/data=!3m7!1e1!3m5!1sABBF9_1eF8CGl3QH_F2-LA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.7153190309277875%26panoid%3DABBF9_1eF8CGl3QH_F2-LA%26yaw%3D251.15273066185358!7i13312!8i6656!4m4!3m3!8m2!3d12.9945773!4d77.5342083?hl=en&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D"
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label="Get Google Maps directions to Civil-Tech Laboratory in Basaveshwaranagar, Bengaluru (opens in a new tab)"
@@ -410,8 +417,10 @@
         if (!targetEl) return;
 
         const headerOffset = elements.header ? elements.header.offsetHeight : 0;
+        const scrollMargin = parseFloat(window.getComputedStyle(targetEl).scrollMarginTop) || 0;
+        const effectiveOffset = Math.max(headerOffset + 16, scrollMargin);
         const elementTop = targetEl.getBoundingClientRect().top + window.scrollY;
-        const destination = Math.max(0, elementTop - headerOffset);
+        const destination = Math.max(0, elementTop - effectiveOffset);
 
         window.scrollTo({
             top: destination,
@@ -421,6 +430,14 @@
 
     function initSmoothScroll() {
         const anchorLinks = document.querySelectorAll('a[href*="#"]:not([data-open-inquiry])');
+        const currentPage = getCurrentPageFilename();
+
+        function isSamePageLink(resolved) {
+            if (resolved.pathname === window.location.pathname) return true;
+            const rawSegment = (resolved.pathname.split('/').pop() || 'index.html').toLowerCase();
+            const normalizedLinkPage = rawSegment.endsWith('.html') ? rawSegment : `${rawSegment}.html`;
+            return normalizedLinkPage === currentPage;
+        }
 
         anchorLinks.forEach((link) => {
             link.addEventListener('click', (event) => {
@@ -434,14 +451,14 @@
                     return;
                 }
 
-                if (resolved.pathname !== window.location.pathname || !resolved.hash) return;
+                if (!resolved.hash || !isSamePageLink(resolved)) return;
 
                 const targetEl = document.querySelector(resolved.hash);
                 if (!targetEl) return;
 
                 event.preventDefault();
                 setMobileNavOpen(false);
-                scrollToSection(targetEl, true);
+                requestAnimationFrame(() => scrollToSection(targetEl, true));
 
                 if (window.location.hash !== resolved.hash) {
                     history.pushState(null, '', resolved.hash);
@@ -462,6 +479,16 @@
             const initialTarget = document.querySelector(window.location.hash);
             if (initialTarget) {
                 requestAnimationFrame(() => scrollToSection(initialTarget, true));
+                window.addEventListener(
+                    'load',
+                    () => {
+                        const targetOnLoad = document.querySelector(window.location.hash);
+                        if (targetOnLoad) {
+                            scrollToSection(targetOnLoad, false);
+                        }
+                    },
+                    { once: true }
+                );
             }
         }
     }
@@ -789,6 +816,12 @@
             activeItems = items;
             activeIndex = startIndex;
             lastTrigger = triggerEl || document.activeElement;
+            const portfolioGrid = lastTrigger && typeof lastTrigger.closest === 'function'
+                ? lastTrigger.closest('.gallery-portfolio-grid')
+                : null;
+            if (portfolioGrid) {
+                portfolioGrid.classList.add('is-lightbox-paused');
+            }
             renderSlide();
             lightbox.hidden = false;
             document.body.classList.add('modal-open');
@@ -801,7 +834,14 @@
             lightbox.hidden = true;
             document.body.classList.remove('modal-open');
             setPageInert(false);
-            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            document.querySelectorAll('.gallery-portfolio-grid.is-lightbox-paused').forEach((grid) => {
+                grid.classList.remove('is-lightbox-paused');
+            });
+            if (lastTrigger && typeof lastTrigger.closest === 'function' && lastTrigger.closest('.gallery-marquee-track')) {
+                if (typeof lastTrigger.blur === 'function') {
+                    lastTrigger.blur();
+                }
+            } else if (lastTrigger && typeof lastTrigger.focus === 'function') {
                 lastTrigger.focus();
             }
         }
